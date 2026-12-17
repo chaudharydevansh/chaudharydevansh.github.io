@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devansh Chaudhary</title>
+<meta name="claude:search" content="A personal portfolio website for an ML researcher and engineer, with a dark profile sidebar (full photo, headline, email button and social links) and four tabs. About opens first, with a short story, a grid of AI frontiers being explored, a what-I'm-looking-for band and a timeline. Research and projects groups work as under review, published and projects; each card carries a small looping animated diagram drawn from the paper and opens into a detail page with the problem, idea, results and a larger animation. Skills links each tool to the works that use it, and Contact has a form that sends a message directly. Deep ink blue, ice-blue panels and a hot-pink accent, with light and dark themes. It resembles an academic homepage or developer portfolio.">
+<meta name="description" content="Devansh Chaudhary: ML researcher and engineer exploring LLMs, diffusion language models, vision-language models, interpretability, continual learning and edge AI. MS by Research at IIIT Hyderabad. Open to research engineer, AI engineer and ML engineer roles, remote or relocation.">
+<meta name="author" content="Devansh Chaudhary">
+<meta name="theme-color" content="#06222e">
+<link rel="canonical" href="https://chaudharydevansh.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306222e'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='27' font-weight='700' text-anchor='middle' fill='%23ff2e7e'%3EDC%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chaudharydevansh.github.io/">
+<meta property="og:title" content="Devansh Chaudhary · LLMs · VLMs · Gen AI">
+<meta property="og:description" content="ML researcher and engineer exploring LLMs, diffusion language models, vision-language models, continual learning and edge AI. MS by Research at IIIT Hyderabad.">
+<meta property="og:image" content="https://chaudharydevansh.github.io/img/devansh.jpg">
+<meta property="og:image:width" content="720">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Portrait of Devansh Chaudhary">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@Devansh_X_AI">
+<meta name="twitter:creator" content="@Devansh_X_AI">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#dff1f7,#041a22);--pan:light-dark(#ffffff,#06222e);--soft:light-dark(#eef8fb,#0b2d3b);
+--ink:light-dark(#06222e,#e3f3f8);--mut:light-dark(#476370,#93b2bf);--line:light-dark(#cde3ea,#1d4556);
+--acc:#ff2e7e;--acct:light-dark(#c4004f,#ff6fa3);--acc2:light-dark(#ffe1ed,#3b1229);--on:#06222e;
+--side:light-dark(#06222e,#031820);--ok:light-dark(#0f7a52,#5fd3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--pan);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+h1,h2,h3,h4,.nm,.hl,.btn,.tabs a,.chip,.kp b,.stats b,.jr .yr,.lede,.fr b,svg .tb{font-family:'Space Grotesk',Inter,system-ui,sans-serif}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+img{max-width:100%}
+
+/* layout */
+.app{display:grid;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.app{grid-template-columns:clamp(360px,34vw,520px) minmax(0,1fr);height:100vh;height:100dvh}.side,main{overflow-y:auto}}
+
+/* sidebar */
+.side{padding:clamp(20px,2.6vw,44px);display:flex;flex-direction:column;gap:13px;background:var(--side);color:var(--ink);--pan:#0d3343;--ink:#e6f4f9;--mut:#9dbac6;--line:#21495a;--acct:#ff7aa9}
+.ph{display:block;width:min(100%,360px,36vh);aspect-ratio:1;border-radius:14px;background:#7b8ea8;overflow:hidden;flex:none}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.nm{font-size:clamp(30px,2.6vw,42px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.01em}
+.hl{margin:8px 0 0;font-size:clamp(17px,1.3vw,19px);font-weight:600;line-height:1.35;color:#ff8fb6}
+.loc{margin:4px 0 0;color:var(--mut);font-size:15px}
+.brief{font-size:clamp(16.5px,1.2vw,17.5px);margin:0;line-height:1.5}
+.status{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;font-weight:500;padding:12px 14px;background:var(--pan);border-radius:10px;line-height:1.45}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--acc);margin-top:5px;flex:none;animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.cta{container-type:inline-size}
+.ci{display:grid;gap:8px}
+.ci .em{min-height:48px}
+@container(min-width:330px){.ci{grid-template-columns:minmax(0,1.3fr) minmax(0,4.2fr)}.ci .em{flex-direction:column;gap:5px;min-height:60px;padding:6px 4px;font-size:13px;line-height:1.1}.ci .em svg{width:19px;height:19px}.ci .soc a{font-size:12.5px;padding:6px 2px}}
+@container(min-width:390px){.ci .em{font-size:14.5px}.ci .soc a{font-size:13.5px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--pan)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn svg{width:18px;height:18px}
+.soc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.soc a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:60px;padding:6px 4px;border-radius:8px;background:var(--pan);text-decoration:none;font-weight:600;font-size:13.5px;line-height:1.1;transition:background .15s,color .15s}
+.soc a[href]:hover{background:var(--ink);color:var(--pan)}
+.soc svg{width:19px;height:19px;fill:currentColor;flex:none}
+@media(max-width:959px){
+ .side{display:grid;grid-template-columns:clamp(112px,30vw,180px) minmax(0,1fr);gap:14px 18px;align-items:center}
+ .ph{width:100%}
+ .side>.brief,.side>.status,.side>.cta{grid-column:1/-1}
+}
+
+/* main + tabs */
+main{background:var(--pan);min-height:100vh;container-type:inline-size}
+.tabs{position:sticky;top:0;z-index:5;background:var(--pan);display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);padding:0 clamp(12px,4vw,44px)}
+.tabs a{flex:none;padding:17px 14px 14px;font-weight:700;color:var(--mut);text-decoration:none;border-bottom:3px solid transparent}
+.tabs a:hover{color:var(--ink)}
+@media(max-width:520px){.tabs a{padding:16px 9px 13px;font-size:15px}.tabs .lg{display:none}}
+.tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--acc)}
+.view{padding:clamp(22px,3vw,38px) clamp(16px,4vw,44px) 40px;max-width:1240px}
+.h{font-size:clamp(32px,4vw,48px);line-height:1.05;margin:0 0 12px;font-weight:700;letter-spacing:-.015em}
+.lead{font-size:17px;max-width:72ch;margin:0 0 16px}
+.foot{padding:20px clamp(16px,4vw,44px) 28px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+.doms{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
+.doms li{padding:5px 12px;border-radius:16px;background:var(--acc2);color:var(--acct);font-weight:600;font-size:14px}
+
+/* research groups */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.chip{min-height:42px;padding:0 16px;border-radius:21px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:600;font-size:14.5px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--pan);border-color:var(--ink)}
+.grp{margin-top:30px}
+.gh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:12px;margin-bottom:4px}
+.gh h3{margin:0;font-size:24px;line-height:1.2}
+.gh span{color:var(--mut);font-weight:700}
+.gd{margin:0 0 16px;color:var(--mut);max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:18px}
+.card{display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--pan);transition:transform .18s,border-color .18s}
+.card:hover{border-color:var(--ink);transform:translateY(-3px)}
+.card .fig{background:var(--soft);border-bottom:1px solid var(--line)}
+.card .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-size:19px;line-height:1.2}
+.card p{margin:0;font-size:15px;color:var(--mut);line-height:1.45}
+.kp{margin-top:auto;display:flex;align-items:baseline;gap:8px;padding-top:8px}
+.kp b{font-size:24px;color:var(--acc);line-height:1;flex:none}
+.kp span{font-size:13px;color:var(--mut);line-height:1.3}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:12px;background:var(--bg)}
+.tag.pub{background:var(--ink);color:var(--pan)}
+.tag.prj{background:var(--acc2);color:var(--acct)}
+
+/* detail */
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
+.back:hover{color:var(--acct)}
+.dsub{font-size:19px;color:var(--mut);margin:0 0 14px;max-width:60ch}
+.meta{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.meta a{font-weight:700;color:var(--acct);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.meta a:hover{text-decoration:underline}
+.ptitle{font-size:14px;color:var(--mut);margin:0 0 22px;max-width:80ch}
+.pir{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px 20px;max-width:880px;margin:0 0 26px}
+.pir dt{font-weight:700;color:var(--acct);font-family:'Space Grotesk',Inter,sans-serif}
+.pir dd{margin:0;font-size:16.5px}
+@container(max-width:600px){.pir{grid-template-columns:minmax(0,1fr);gap:2px}.pir dd{margin-bottom:12px}}
+.dg{display:grid;gap:26px;max-width:1240px}
+@container(min-width:900px){.dg{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start;gap:34px}.dg .fg{position:sticky;top:78px}.dg .pir{grid-template-columns:minmax(0,1fr);gap:2px;margin:0}.dg .pir dd{margin-bottom:14px}}
+.fg{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:900px;background:var(--soft)}
+.ctl{display:flex;gap:10px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);background:var(--pan);flex-wrap:wrap}
+.ctl .btn{min-height:40px;padding:0 14px;font-size:14px}
+.ctl small{color:var(--mut);font-size:14px;flex:1 1 220px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:18px;max-width:900px;margin:26px 0}
+.stats b{display:block;font-size:clamp(26px,3vw,34px);color:var(--acc);line-height:1.1;margin-bottom:4px}
+.stats span{font-size:14px;color:var(--mut);display:block;line-height:1.4}
+.role-l{max-width:880px;margin:0 0 14px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;max-width:900px}
+.pill{display:inline-block;padding:4px 11px;border-radius:14px;background:var(--bg);font-size:14px;font-weight:500}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:30px;max-width:900px;border-top:1px solid var(--line);padding-top:14px}
+.pn a{font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.pn a:hover{color:var(--acct)}
+
+/* about */
+.lede{font-size:clamp(20px,2vw,25px);line-height:1.42;font-weight:500;max-width:48ch;margin:4px 0 22px;letter-spacing:-.005em}
+.story{columns:2 300px;column-gap:44px;max-width:1120px}
+.story p{font-size:16.5px;margin:0 0 14px;orphans:3;widows:3}
+.fr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));gap:16px;max-width:1120px}
+.fr>div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;transition:border-color .18s,transform .18s}
+.fr>div:hover{border-color:var(--acc);transform:translateY(-2px)}
+.fr i{display:grid;place-items:center;width:44px;height:44px;border-radius:11px;background:var(--acc2);margin-bottom:12px}
+.fr i svg{width:24px;height:24px;fill:none;stroke:var(--acct);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fr b{display:block;font-size:18px;line-height:1.25;margin-bottom:6px;font-weight:600}
+.fr p{margin:0;font-size:15px;color:var(--mut);line-height:1.5}
+.look{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;background:var(--side);border-radius:14px;padding:clamp(20px,3vw,30px);margin:34px 0 0;max-width:1120px;--ink:#e6f4f9;--pan:#06222e;color:var(--ink)}
+.look h3{margin:0 0 6px;font-size:22px}
+.look p{margin:0;max-width:62ch;color:#c4dbe4}
+.lk{display:flex;gap:10px;flex-wrap:wrap}
+.sec{font-size:24px;margin:40px 0 18px}
+.jr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;margin:0;max-width:1120px}
+.jr li{list-style:none;position:relative;padding:24px 20px 0 0;border-top:3px solid var(--ink)}
+.jr li::before{content:'';position:absolute;top:-10px;left:0;width:17px;height:17px;border-radius:50%;background:var(--pan);border:3px solid var(--ink)}
+.jr li:last-child{border-top-color:var(--acc)}
+.jr li:last-child::before{border-color:var(--acc);background:var(--acc)}
+.jr .yr{font-weight:800;font-size:22px;line-height:1.1}
+.jr h4{margin:6px 0 2px;font-size:16.5px;line-height:1.3}
+.jr .pl{color:var(--mut);font-size:14px;margin:0 0 6px}
+.jr p{font-size:15px;margin:0}
+@container(max-width:720px){.jr{grid-template-columns:minmax(0,1fr)}.jr li{border-top:0;border-left:3px solid var(--ink);padding:0 0 24px 24px}.jr li:last-child{border-left-color:var(--acc)}.jr li::before{top:0;left:-10px}}
+
+/* skills */
+.sk{max-width:1120px;border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:230px minmax(0,1fr) 210px;gap:10px 26px;padding:18px 0;border-bottom:1px solid var(--line)}
+.row h3{margin:0;font-size:17px;line-height:1.3}
+.row h3 small{display:block;font-weight:500;color:var(--mut);font-size:14px;margin-top:4px}
+.use{font-size:14px}
+.use span{color:var(--mut);display:block}
+.use a{display:block;font-weight:700;color:var(--acct);text-decoration:none;padding:2px 0}
+.use a:hover{text-decoration:underline}
+@container(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+.ct{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;max-width:1120px;align-items:start}
+@container(max-width:760px){.ct{grid-template-columns:minmax(0,1fr);gap:28px}}
+.cf{display:grid;gap:14px;background:var(--bg);padding:clamp(16px,2.5vw,26px);border-radius:12px}
+.cf .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.cf label{display:grid;gap:6px;font-weight:700;font-size:15px}
+.cf input,.cf textarea{font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:var(--pan);border:1.5px solid var(--line);border-radius:8px;padding:11px 13px;width:100%}
+.cf input{min-height:46px}
+.cf textarea{resize:vertical;min-height:150px}
+.cf input:hover,.cf textarea:hover{border-color:var(--mut)}
+.cfb{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.cfb p{margin:0;font-size:15px;font-weight:600;flex:1 1 240px}
+.cfb p.ok{color:var(--ok)}.cfb p.err{color:var(--acct)}
+.cfb p a{color:inherit}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.alt{font-size:15px;color:var(--mut);margin:14px 0 0}
+.alt a{color:var(--ink);font-weight:700;overflow-wrap:anywhere}
+.lb{font-size:13.5px;color:var(--mut);font-weight:700;margin:0 0 10px}
+.cg{display:grid;gap:10px;margin:0 0 26px}
+.cg a{display:flex;align-items:center;gap:12px;min-height:54px;padding:0 16px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:700}
+.cg a[href]:hover{border-color:var(--ink)}
+.cg svg{width:20px;height:20px;fill:currentColor;flex:none}
+.facts{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px 16px;margin:0;padding-top:14px;border-top:2px solid var(--ink)}
+.facts dt{font-weight:700}.facts dd{margin:0}
+@container(max-width:560px){.facts{grid-template-columns:minmax(0,1fr);gap:0}.facts dd{margin-bottom:12px}}
+
+/* animated diagrams */
+.fig svg,.fg svg{display:block;width:100%;height:auto}
+svg text{font-family:inherit;transition:fill .35s,opacity .3s}
+svg rect,svg circle{transition:fill .35s,stroke .35s}
+svg .t{font-size:15px;font-weight:700;fill:var(--ink)}
+svg .ts{font-size:12.5px;font-weight:600;fill:var(--ink)}
+svg .tm{font-size:13px;font-weight:500;fill:var(--mut)}
+svg .tb{font-size:24px;font-weight:700;fill:var(--acc)}
+svg .ta{font-size:16px;font-weight:700;fill:var(--acct)}
+svg .tw{font-size:12px;font-weight:700;fill:var(--pan)}
+svg .tn{font-size:12px;font-weight:700;fill:var(--on)}
+svg .tx{font-size:16px}
+svg .tl{font-size:20px}
+svg .k{fill:var(--ink)} svg .a{fill:var(--acc)} svg .a2{fill:var(--acc2)} svg .s{fill:var(--soft)} svg .p{fill:var(--pan)} svg .m{fill:var(--mut)} svg .o{fill:none}
+svg .ok{stroke:var(--ink)} svg .oa{stroke:var(--acc)} svg .om{stroke:var(--mut)} svg .ol{stroke:var(--line)}
+.mini text{display:none}
+@media(max-width:700px){.fg svg .t{font-size:16.5px}.fg svg .tm{font-size:14.5px}.fg svg .ts{font-size:13.5px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<aside class="side">
+  <picture class="ph"><source srcset="img/devansh.webp" type="image/webp"><img src="img/devansh.jpg" width="720" height="720" alt="Devansh Chaudhary" fetchpriority="high"></picture>
+  <div class="who">
+    <h1 class="nm">Devansh Chaudhary</h1>
+    <p class="hl">LLMs · VLMs · Gen AI | MS Research @ IIIT Hyderabad</p>
+    <p class="loc">Hyderabad, India</p>
+  </div>
+  <p class="brief">ML researcher and engineer working on large language models, diffusion language models, vision-language models and optimisation. I publish research and build AI systems end to end.</p>
+  <div class="status"><span class="dot"></span><span>Open to research engineer, AI engineer and ML engineer roles. Happy to contribute remotely or relocate.</span></div>
+  <div class="cta"><div class="ci">
+    <a class="btn pri em" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6l9 7 9-7"/></svg>Email me</a>
+    <div class="soc">
+      <a href="https://github.com/Devansh09112002" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a>
+      <a href="https://www.linkedin.com/in/devansh-chaudhary-6b8905290/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M5 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 5 0zM.5 8h4v15.5h-4zM8 8h3.8v2.1h.1c.5-1 1.8-2.1 3.8-2.1 4 0 4.8 2.6 4.8 6.1v9.4h-4v-8.3c0-2-.1-4.5-2.7-4.5-2.8 0-3.2 2.1-3.2 4.3v8.5H8z"/></svg>LinkedIn</a>
+      <a href="https://scholar.google.com/citations?user=T2bpakoAAAAJ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 1 0 9.4l4.9 3.6A7.3 7.3 0 0 1 12 9.7c3.1 0 5.8 1.4 7.1 3.3L24 9.4zM12 11.5a5.8 5.8 0 1 0 0 11.6 5.8 5.8 0 0 0 0-11.6z"/></svg>Scholar</a>
+      <a href="https://x.com/Devansh_X_AI" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M18.2 2h3.3l-7.2 8.2L22.8 22h-6.6l-5.2-6.8L5 22H1.7l7.7-8.8L1.2 2h6.8l4.7 6.2zM17 20h1.8L7.1 3.9H5.1z"/></svg>X</a>
+    </div>
+    <a class="btn" href="cv.pdf" target="_blank" rel="noopener" hidden>CV</a>
+  </div></div>
+</aside>
+
+<main>
+  <nav class="tabs" id="tabs" aria-label="Sections">
+    <a href="#about">About</a><a href="#research">Research<span class="lg"> &amp; projects</span></a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </nav>
+
+  <!-- RESEARCH & PROJECTS -->
+  <section class="view" data-v="research" hidden>
+    <div id="list">
+      <h2 class="h">Research &amp; projects</h2>
+      <p class="lead">I work across machine learning and generative AI, on how large models learn, reason and fail, and how to make them more reliable. Alongside research, I build end-to-end AI systems, from LLM agents to models running on small hardware.</p>
+      <ul class="doms" aria-label="Areas">
+        <li>LLMs</li><li>Diffusion language models</li><li>Vision-language models</li><li>Continual learning</li><li>Interpretability</li><li>Causal evaluation</li><li>Optimisation</li><li>Edge AI</li>
+      </ul>
+      <div class="chips" id="filters" role="group" aria-label="Show"></div>
+      <div id="groups"></div>
+    </div>
+    <article id="detail" hidden></article>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="view" data-v="about">
+    <h2 class="h">About me</h2>
+    <p class="lede">I'm Devansh, an ML researcher and engineer. I'm genuinely inspired by what AI is becoming, and I want to help build it: taking a problem from scratch, reading widely to find where the gap is, and turning the idea into a system that works.</p>
+    <div class="story">
+      <p>My path into AI started with hardware. During my bachelor's in electronics I built things that sense the world: a radar system that recognises body posture without a camera, models small enough to run on a Raspberry Pi, and an affordable Braille device for visually impaired students. Reading papers and presenting them to my lab pulled me towards generative models, and I have been exploring that frontier ever since.</p>
+      <p>Today I work across large language models, diffusion language models and vision-language models. I'm drawn to the questions underneath the benchmarks: when does a model commit to its answer, when does it stop looking at the image, can it learn something new without forgetting what it knew, and do our tools really measure what we think they measure? My work has been published at IEEE and ACM venues.</p>
+      <p>What excites me most is AI that keeps learning: models that adapt to new domains, to new evidence and, one day, to a single person on their own device. I enjoy working with people, raising questions and putting ideas forward, and I want to be part of a team where research turns into products people use.</p>
+    </div>
+
+    <h3 class="sec">Frontiers I'm exploring</h3>
+    <div class="fr">
+      <div><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="8" width="5" height="8" rx="1.5"/><rect x="9.5" y="8" width="5" height="8" rx="1.5" stroke-dasharray="2 2"/><rect x="17" y="8" width="5" height="8" rx="1.5"/><path d="M4.5 4v2M19.5 4v2M12 18v2"/></svg></i><b>Diffusion language models</b><p>Models that write by refining many words at once instead of one by one. I study how they learn new domains without forgetting, and when they lock in an answer.</p></div>
+      <div><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M2 17l6-6 5 5 3-3 6 6"/><circle cx="16.5" cy="8.5" r="1.6"/></svg></i><b>Vision-language models</b><p>When a model really uses the image, and how far an answer is from losing the visual evidence it rests on.</p></div>
+      <div><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6.5 6.5M7 10h6M10 7v6"/></svg></i><b>Interpretability and evaluation</b><p>Checking that the tools we use to read a model's internals measure what they claim, with causal tests and careful controls.</p></div>
+      <div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 3.5v4.5h-4.5"/><circle cx="12" cy="12" r="2.2"/></svg></i><b>Continual learning and personalisation</b><p>Models that keep learning without forgetting. One idea I'm excited about: AI that adapts to one person, privately, on their own device.</p></div>
+      <div><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></i><b>Efficient and edge AI</b><p>Making models small and fast enough for real hardware, from a posture model in 4.3 KB of RAM to radar signal processing on an FPGA.</p></div>
+      <div><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.6"/><circle cx="19" cy="5.5" r="2.6"/><circle cx="19" cy="18.5" r="2.6"/><path d="M7.4 10.8l9.2-4.2M7.4 13.2l9.2 4.2M19 8.1v7.8"/></svg></i><b>Agents and AI systems</b><p>End-to-end products where models, tools and people work together, like an investigation agent whose proposals a person approves.</p></div>
+    </div>
+
+    <div class="look">
+      <div><h3>What I'm looking for</h3><p>Research engineer, AI engineer and ML engineer roles with teams building with AI. I'm happy to contribute remotely or relocate, and I can start now.</p></div>
+      <div class="lk"><a class="btn pri" href="#contact">Get in touch</a><a class="btn" href="#research">See my work</a></div>
+    </div>
+
+    <h3 class="sec">My journey</h3>
+    <ol class="jr">
+      <li><div class="yr">Until 2024</div><h4>Bachelor's in Electronics Engineering</h4><p class="pl">ZHCET, Aligarh Muslim University</p><p>Started on hardware and signals: a Braille learning device, acoustic noise classification and radar sensing.</p></li>
+      <li><div class="yr">2023–24</div><h4>Research Fellow, Edge AI &amp; Radar Sensing</h4><p class="pl">CVEST, IIIT Hyderabad</p><p>Camera-free posture sensing and real-time radar processing on small hardware.</p></li>
+      <li><div class="yr">2024–26</div><h4>MS by Research, Computer Science</h4><p class="pl">IIIT Hyderabad · CGPA 8.4/10</p><p>Research Assistant in Generative AI at CSTAR. Teaching Assistant for Linear Algebra, mentoring 130+ students.</p></li>
+      <li><div class="yr">Now</div><h4>Open to roles</h4><p class="pl">Remote or relocation</p><p>Research engineer, AI engineer or ML engineer, ready to start.</p></li>
+    </ol>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="view" data-v="skills" hidden>
+    <h2 class="h">Skills &amp; tools</h2>
+    <p class="lead">Grouped by what I've done with them, with links to the work where you can see each one in use.</p>
+    <div class="sk" id="sk"></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="view" data-v="contact" hidden>
+    <h2 class="h">Contact</h2>
+    <p class="lead">Send me a message right here and it comes straight to my inbox. I'm happy to talk about a role, a collaboration or any of my work.</p>
+    <div class="ct">
+      <div>
+        <form class="cf" id="cf" novalidate>
+          <div class="two">
+            <label for="cf-name">Your name<input id="cf-name" name="name" autocomplete="name" required></label>
+            <label for="cf-email">Your email<input id="cf-email" name="email" type="email" autocomplete="email" required></label>
+          </div>
+          <label for="cf-msg">Message<textarea id="cf-msg" name="message" rows="6" required placeholder="What would you like to talk about?"></textarea></label>
+          <input type="text" name="_honey" id="cf-hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="cfb"><button class="btn pri" type="submit" id="cf-send">Send message</button><p id="cf-st" role="status"></p></div>
+        </form>
+        <p class="alt">Prefer your own inbox? Write to <a href="mailto:devansh.chaudhary@research.iiit.ac.in">devansh.chaudhary@research.iiit.ac.in</a></p>
+      </div>
+      <div>
+        <p class="lb">Elsewhere</p>
+        <div class="cg">
+          <a href="https://www.linkedin.com/in/devansh-chaudhary-6b8905290/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M5 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 5 0zM.5 8h4v15.5h-4zM8 8h3.8v2.1h.1c.5-1 1.8-2.1 3.8-2.1 4 0 4.8 2.6 4.8 6.1v9.4h-4v-8.3c0-2-.1-4.5-2.7-4.5-2.8 0-3.2 2.1-3.2 4.3v8.5H8z"/></svg>LinkedIn</a>
+          <a href="https://github.com/Devansh09112002" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a>
+          <a href="https://scholar.google.com/citations?user=T2bpakoAAAAJ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 1 0 9.4l4.9 3.6A7.3 7.3 0 0 1 12 9.7c3.1 0 5.8 1.4 7.1 3.3L24 9.4zM12 11.5a5.8 5.8 0 1 0 0 11.6 5.8 5.8 0 0 0 0-11.6z"/></svg>Google Scholar</a>
+          <a href="https://x.com/Devansh_X_AI" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M18.2 2h3.3l-7.2 8.2L22.8 22h-6.6l-5.2-6.8L5 22H1.7l7.7-8.8L1.2 2h6.8l4.7 6.2zM17 20h1.8L7.1 3.9H5.1z"/></svg>X</a>
+          <a href="cv.pdf" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24"><path d="M6 1h8l6 6v16H6zM14 1v6h6M9 12h8M9 16h8M9 20h5" fill="none" stroke="currentColor" stroke-width="2"/></svg>CV (PDF)</a>
+        </div>
+        <dl class="facts">
+          <dt>Open to</dt><dd>Research engineer, AI engineer and ML engineer roles</dd>
+          <dt>Work</dt><dd>Remote, or relocation</dd>
+          <dt>Based in</dt><dd>Hyderabad, India (IST, UTC+5:30)</dd>
+          <dt>Hours</dt><dd>Happy to overlap with US or European hours</dd>
+          <dt>Start</dt><dd>Available now, full time</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">© 2026 Devansh Chaudhary</footer>
+</main>
+</div>
+
+<script>
+{
+/* ---------- content ---------- */
+const GR=[
+ ["review","Under review","My master's research on diffusion language models, vision-language models and interpretability, and the direction I want to keep building in."],
+ ["pub","Published","Peer-reviewed work, from diffusion language models to radar sensing, AI on small hardware and an assistive device."],
+ ["project","Projects","End-to-end systems: an AI agent built for operations, video and audio analytics, and small language models."]
+];
+const WK=[
+{id:"diffusiongrow",k:"review",st:"Under review",title:"DiffusionGrow",sub:"Fine-tuning a diffusion LLM without forgetting what it knows",
+ line:"Teaches an 8B diffusion LLM a new domain while it keeps its general knowledge.",big:"8 / 8",bigl:"settings where it beat LoRA",
+ paper:"DiffusionGrow: Retention-Aware Domain Adaptation for Masked Diffusion Language Models",
+ problem:"Fine-tuning a language model on a new domain, such as code or math, can overwrite the general knowledge it learned in pretraining. Diffusion language models make this harder: they write by cleaning up noisy text across many noise levels, and fine-tuning can shift every one of them.",
+ idea:"Keep the pretrained layers frozen and grow a small trainable branch beside selected feed-forward layers. A gate that depends on the noise level mixes the two paths. At the start the model is an exact copy of the original, and the frozen path is always there to fall back on. Only the new branch learns, from domain data plus a general-text retention set.",
+ result:"Across two LLaDA models and four domains (coding, patents, math and economics), it learned the new domain better and kept more general knowledge than standard LoRA in all 8 settings, with a closely matched parameter budget, in 4-bit on a single GPU.",
+ stats:[["8 / 8","settings where it beat LoRA on both the new domain and general text"],["7.99 → 6.77","general-text loss, LoRA vs DiffusionGrow (lower is better)"],["6.06 → 5.80","new-domain loss, LoRA vs DiffusionGrow"]],
+ role:"Lead author. I designed the method, set up the GPU machines, and ran weeks-long training runs and ablations on 8B models.",
+ tags:["LLaDA-8B","LLaDA-1.5","LoRA","NF4 4-bit","PyTorch","PEFT"],
+ cap:"Data flows through a frozen path and a new trainable path; the gate mixes them at each noise level. Simplified.",links:[["Ask me for the paper","#contact"]]},
+{id:"commitment",k:"review",st:"Under review",title:"Premature commitment",sub:"Diffusion LLMs can pick the answer before they reason",
+ line:"A training-free decoding fix that keeps the answer open until the reasoning catches up.",big:"+5.8",bigl:"points on ARC-Challenge, no training",
+ paper:"Premature Commitment in Diffusion Language Models",
+ problem:"Diffusion language models fill in a whole response over many steps, in any order. The answer often settles before the reasoning that should support it, and once a token is fixed it is never revised, so the rest of the text tends to follow it.",
+ idea:"First, measure when each token, the answer and its supporting text become final, straight from the decoding trajectory. Then Targeted Commitment Delay (TCD) keeps the answer positions masked for the first third of decoding, so the answer is chosen with the reasoning in view. Random and answer-blind delay controls check that the effect is really about the answer.",
+ result:"On ARC-Challenge, accuracy rose by 4.7 points on LLaDA-8B and 5.8 points on Dream-7B. Delay decoding beat standard decoding in 16 of 20 runs, with no training and no extra compute.",
+ stats:[["+4.7","points on ARC-Challenge with LLaDA-8B"],["+5.8","points on ARC-Challenge with Dream-7B"],["16 / 20","runs improved over standard decoding"]],
+ role:"Lead author.",tags:["LLaDA-8B","Dream-7B","decoding","training-free"],
+ cap:"Top: standard decoding fixes the answer early. Bottom: TCD holds it open for the first third of the steps.",links:[["Ask me for the paper","#contact"]]},
+{id:"clovis",k:"review",st:"Under review",title:"When does a VLM stop looking?",sub:"Exact causal effects of the image during diffusion decoding",
+ line:"Measures exactly when the image stops shaping a vision-language model's answer.",big:"−86%",bigl:"direct image influence once the answer is fixed",
+ paper:"Closing the Direct Visual Pathway: A Causal Decomposition of Visual Influence in Masked Diffusion Vision Language Models",
+ problem:"Diffusion vision-language models write an answer by fixing positions a few at a time. At a given step, is the image still shaping the answer directly, or only through the text already written? Correlation-based measures cannot tell these apart.",
+ idea:"With greedy decoding the sampler is deterministic, so its full state can be saved and restored. Run the model with the real image and with a different image, hand one run's state to the other mid-way, and let it finish. That gives the exact direct and indirect effects of the image at every step, without the untestable assumptions mediation analysis usually needs.",
+ result:"In two diffusion VLMs the image acts directly on the answer from the first steps, then that pathway closes: in the main model the direct effect falls 86% while 27% of the response is still open. Re-masking the decision positions brings it back. The same analysis explains why a widely used visual-dependency measure rises during decoding, and a zero-cost change makes it track the real effect.",
+ stats:[["−86%","direct effect of the image, while 27% of the response is still open"],["0.036 → 0.269","image influence restored by re-masking the decision positions"],["32","predictions registered before running the experiments"]],
+ role:"Lead author.",tags:["diffusion VLMs","causal mediation","counterfactuals","LaViDa"],
+ cap:"Run with the real image, the other image, and a run resumed from the other image's state at each step. Curves simplified.",links:[["Ask me for the paper","#contact"]]},
+{id:"etm",k:"review",st:"Under review",title:"How far from unanswerable?",sub:"Epistemic Transport Margins for visual evidence",
+ line:"Counts how much visual evidence can be lost before a question can't be answered.",big:"23 vs 2",bigl:"answers broken: flagged evidence vs controls",
+ paper:"How Far Is the Evidence from Answerability? Epistemic Transport Margins for Visual Evidence Fragility and Repair",
+ problem:"A visual question can be answerable from an image and still be one lost detail away from unanswerable. Counting reasoning paths overstates how robust an answer is when several paths come from the same view.",
+ idea:"The Epistemic Transport Margin is the least cost of whole observation sources you must delete before an answerable question becomes unanswerable, or acquire to make an unanswerable one answerable. It tracks where each piece of evidence comes from, scores support with a max-flow program, and uses bounds that turn an unfinished search into a certified interval.",
+ result:"On CLEVR, ETM's matching rule with zero-shot attributes recovers 89.6% of held-out margins, above every model trained on the VLM's attribute evidence. In a blinded audit of 30 GQA images, masking the evidence it flagged removed answerability in 23 cases, against 2 for area-matched controls.",
+ stats:[["89.6%","held-out CLEVR margins recovered, with no learned support model"],["23 vs 2","answers broken by masking flagged evidence vs matched controls"],["up to 90%","synthetic cases where ignoring shared sources overstates the margin"]],
+ role:"Lead author.",tags:["VLMs","max-flow","linear programming","Qwen-VL","CLEVR","GQA"],
+ cap:"Three witnesses, but two share one view, so two deletions are enough.",links:[["Ask me for the paper","#contact"]]},
+{id:"resae",k:"review",st:"Under review",title:"Can we trust the SAE test?",sub:"Diagnosing how sparse autoencoders are evaluated in diffusion LMs",
+ line:"Shows a standard interpretability score can shift up to 185× with setup alone, and what to measure instead.",big:"185×",bigl:"change from one setup choice",
+ paper:"When Reconstruction Lowers Loss: Diagnosing Functional Evaluation of Sparse Autoencoders in Diffusion Language Models",
+ problem:"Sparse autoencoders are judged by patching their reconstruction into a model and measuring the change in loss. Some released SAEs for diffusion LMs even lower the loss, which looks impossible. So what is this number really measuring?",
+ idea:"Treat the metric as a measurement and vary where it is taken: 216 settings of layer, masking rate and position in two diffusion LMs, ten controls, four baselines, GPT-2 with corrupted context, and SAEs retrained on the evaluated range. Then split the loss change exactly into its parts.",
+ result:"Position and masking rate change the metric up to 37× and flip its sign; a mismatched training policy, 185×; unrecorded conventions, 5 to 33×. At extreme masking it rates 14 of 15 deliberately damaged SAEs as better than the model, while KL averaged over the masking schedule recovers their true order. The paper closes with a reporting protocol.",
+ stats:[["185×","change from a mismatched training policy alone"],["14 / 15","damaged SAEs the standard test calls an improvement"],["216","measurement settings across two diffusion LMs"]],
+ role:"Lead author.",tags:["sparse autoencoders","interpretability","LLaDA-8B","Dream-7B","GPT-2"],
+ cap:"The standard test flips sign as masking rises; KL across the schedule does not. Values schematic.",links:[["Ask me for the paper","#contact"]]},
+{id:"cods",k:"pub",st:"ACM IKDD CODS 2026",title:"Targeted reconstruction",sub:"Auditing and suppressing targeted reconstruction in diffusion language models",
+ line:"Audits whether a diffusion LLM can rebuild a specific text, then suppresses it.",big:"0",bigl:"12-token reconstructions after the fix",
+ paper:"Auditing and Suppressing Targeted Reconstruction in Diffusion Language Models · D. Chaudhary, V. S. Dhara, Preeti, P. Kumar",
+ problem:"Language models can reproduce sensitive or copyrighted text. Most audits and fixes assume left-to-right generation, but masked diffusion language models fill gaps from both sides over many steps, so an audit that ignores this can miss the real exposure.",
+ idea:"The audit hides part or all of a target passage after its prompt and measures how much the model recovers, against shuffled-prompt controls. The fix combines continuation-only corruption, confidence-gated suppression, an entropy floor, and an anchor that keeps behaviour on normal prompts close to the original model, with late-block fine-tuning.",
+ result:"On 1,200 prompt and passage pairs, pretrained LLaDA-8B recovered 72.9% of hidden tokens exactly when a quarter of the passage was masked. After the fix, no 12-token match appeared at any tested setting. The paper also maps the trade-off between stronger suppression and output quality.",
+ stats:[["72.9%","hidden tokens recovered exactly before the fix, with 25% of the passage masked"],["0","reconstructions of 12+ tokens after the fix, at every tested setting"],["1,200","prompt and passage pairs audited"]],
+ role:"First author. Presented as an oral talk and a poster at CODS 2026 in Gandhinagar.",tags:["LLaDA-8B","auditing","data governance","PyTorch"],
+ cap:"Audit, mitigate, then the same probe again. Simplified.",links:[]},
+{id:"radar",k:"pub",st:"IEEE Sensors Journal 2024",title:"Posture sensing on a 4 KB model",sub:"Camera-free radar posture classification on a Raspberry Pi",
+ line:"Recognises body posture from 77 GHz radar points, with no camera, in 4.3 KB of RAM.",big:"205×",bigl:"less RAM than the image model",
+ paper:"Hardware Deployable Edge AI Solution for Posture Classification Using mmWave Radar and Low-Computational Machine Learning Model · Y. P. Singh, A. Gupta, D. Chaudhary, M. Wajid, A. Srivastava, P. Mahajan",
+ problem:"Hospitals and care settings need to know whether a patient is standing, sitting, lying or bending. Cameras raise privacy concerns, and wearables are impractical day to day.",
+ idea:"A TI IWR1843BOOST radar captures 3D point clouds of a person. We build two datasets from them: isometric images of each point cloud (22,500 pixels) and the raw spatial coordinates (3,000 numbers). A TinyML model quantised to int8 classifies each and runs on a Raspberry Pi 3 B+; for coordinates it is just two small dense layers.",
+ result:"The image model reached 98.97% accuracy. The int8 coordinate model reached 96.12% while needing 4.3 KB of peak RAM instead of 882.3 KB, and classified a posture in 1 ms instead of 45 ms on the Raspberry Pi.",
+ stats:[["96.1%","accuracy on four postures, int8 coordinate model"],["4.3 KB","peak RAM on the Raspberry Pi, against 882.3 KB for images"],["1 ms","per posture, down from 45 ms"]],
+ role:"Co-first and corresponding author. Team work at CVEST, IIIT Hyderabad.",tags:["mmWave radar","TinyML","int8","Raspberry Pi","point clouds"],
+ cap:"The same point cloud as an image or as coordinates: coordinates need 205× less RAM.",links:[["Paper (IEEE)","https://doi.org/10.1109/JSEN.2024.3416390"]]},
+{id:"radarcnn",k:"pub",st:"IEEE ISCAS 2024",title:"Radar posture with a custom CNN",sub:"A non-intrusive approach using 77 GHz radar point clouds and deep learning",
+ line:"Classifies four body postures from 3D radar point clouds with a custom CNN, no camera.",big:"97.1%",bigl:"accuracy on four postures",
+ paper:"A Point Cloud-Based Non-Intrusive Approach for Human Posture Classification by Utilizing 77 GHz FMCW Radar and Deep Learning Models · P. Mahajan, D. Chaudhary, M. Khan, M. H. Khan, M. Wajid, A. Srivastava",
+ problem:"Posture analysis supports gait analysis for neurological disorders, fall detection for elderly people and continuous monitoring of patients. Cameras do this well but can't go where privacy matters most, such as bathrooms and hospital wards.",
+ idea:"A TI IWR1843BOOST radar on a tripod captures 3D point clouds, visualised live in ROS. Each recording becomes a 3D scatter plot, projected isometrically into a 150 × 150 image. 36,981 such images from nine people in four rooms with different lighting train a custom CNN with three convolution layers (32, 64 and 128 filters), compared against a Bi-LSTM and an MLP.",
+ result:"The custom CNN reaches 97.10% accuracy across standing, sitting, lying and bending, against 82.36% for the Bi-LSTM and 43.75% for the MLP. Radar works the same in low light, and the system was tested on new recordings in different settings.",
+ stats:[["97.1%","CNN accuracy on four postures"],["82.4%","Bi-LSTM on the same data"],["36,981","radar images from 9 people in 4 settings"]],
+ role:"Co-first author (equal contribution). Team work at CVEST, IIIT Hyderabad.",tags:["mmWave radar","ROS / RViz","point clouds","CNN","TensorFlow"],
+ cap:"Radar points become an isometric image; three convolution layers name the posture.",links:[["Paper (IEEE)","https://doi.org/10.1109/ISCAS58744.2024.10558331"]]},
+{id:"fpga",k:"pub",st:"IEEE ISCAS 2024",title:"Radar range on an FPGA",sub:"Real-time object detection and range estimation for driver assistance",
+ line:"Estimates an object's range from 77 GHz radar in 12.6 µs, with the signal processing on an FPGA.",big:">99.2%",bigl:"range-estimation accuracy, measured",
+ paper:"Design and Implementation of FPGA based System for Object Detection and Range Estimation used in ADAS Applications utilizing FMCW Radar · M. Khan, P. Mahajan, G. N. Khan, D. Chaudhary, J. Benny, M. Wajid, A. Srivastava",
+ problem:"Driver-assistance and robotic systems must detect objects and estimate how far away they are in real time, on hardware that is fast, small and power-efficient. Cameras struggle in low light, fog and rain.",
+ idea:"An FMCW radar mixes its echo with its own chirp into a beat signal whose frequency grows with distance. On a ZedBoard FPGA, the signal goes through an FFT, a power-spectrum block and a peak detector, and the peak's frequency bin is scaled into range. We compared three FFT architectures (iterative radix-2, iterative radix-2², pipelined radix-2) and chose pipelined radix-2 for the lowest latency.",
+ result:"With TI's AWR1642BOOST radar feeding the FPGA and the range shown on the board's screen, estimates matched true distances from 0.93 m to 6.30 m with at most 0.79% error: 99.21% accuracy, 12.6 µs latency and 0.42 W, about 3.5× faster than the latest comparable design.",
+ stats:[[">99.2%","range accuracy, measured from 0.9 to 6.3 m"],["12.6 µs","latency per range estimate"],["0.42 W","power, the lowest among compared designs"]],
+ role:"Co-author. Team work at CVEST, IIIT Hyderabad.",tags:["FPGA","FFT","FMCW radar","ADAS","Vivado"],
+ cap:"Chirp out, echo back; FFT, power spectrum and peak detection turn the beat signal into range.",links:[["Paper (IEEE)","https://doi.org/10.1109/ISCAS58744.2024.10558003"]]},
+{id:"acoustic",k:"pub",st:"IEEE ICCCNT 2023",title:"Urban noise classification",sub:"Environmental acoustic noise extraction and classification with deep learning",
+ line:"Separates background noise from a recording and names its source with a CNN.",big:"90.4%",bigl:"test accuracy across 10 noise classes",
+ paper:"Environmental Acoustic Noise Extraction and Classification using Deep Learning · Y. P. Singh, D. Chaudhary, A. Gupta, M. Wajid, M. Usman",
+ problem:"Persistent urban noise harms health and well-being. Monitoring it automatically means recognising the noise hidden inside everyday recordings, such as a phone call.",
+ idea:"Take the FFT of a noisy recording, keep the frequency band where the noise dominates and invert it (IFFT), which splits the file into speech and noise. Describe the noise with MFCCs (40 Mel filters over 173 frames) and classify it with a CNN trained on the ten classes of UrbanSound8K.",
+ result:"The CNN reaches 90.44% test accuracy, against 75.4% for a plain neural network and 78–83.5% for earlier methods on UrbanSound8K. We demonstrate it on a dog bark mixed into recorded speech.",
+ stats:[["90.4%","test accuracy across 10 urban noise classes"],["75.4%","a plain neural network on the same features"],["8,732","labelled clips in UrbanSound8K"]],
+ role:"Second author.",tags:["audio","FFT / IFFT","MFCC","CNN","UrbanSound8K","librosa"],
+ cap:"Recording in, noise band split off, MFCC features built, noise source named.",links:[["Paper (IEEE)","https://doi.org/10.1109/ICCCNT56998.2023.10307564"]]},
+{id:"braille",k:"pub",st:"IEEE ICSC 2023",title:"Interactive Braille machine",sub:"An affordable device for reading and writing Braille, with audio support",
+ line:"A low-cost Braille cell driven by solenoids lets visually impaired learners read and type, with audio feedback.",big:"92%",bigl:"accuracy in tests with 10 students",
+ paper:"An Interactive and Economical Embedded Braille Machine for the Visually Challenged People · D. Joshi, A. Gupta, A. Kumar, D. Chaudhary, S. H. Faheem, M. K. Khan, M. Tausif",
+ problem:"Electronic Braille displays cost hundreds to thousands of dollars, out of reach for most visually impaired learners, and low-cost devices usually work one way only, from text to Braille.",
+ idea:"A 6-dot Braille cell whose pins are raised by push-pull solenoids, switched through relays by an Arduino. Text arrives over Bluetooth from a phone or laptop, including documents and captions generated from photos by a ViT + GPT-2 model, and is both felt as Braille and spoken aloud. In typing mode, a Braille keypad turns key presses into letters and speaks each word, in English or Hindi.",
+ result:"In tests with 10 students at a school for the visually impaired, the kit reached 92% overall accuracy in reading and typing, helped by wider dot spacing that is easier to feel. Its parts cost about $35, half the cost of a comparable research device.",
+ stats:[["92%","reading and typing accuracy with 10 students"],["$35","in parts, against $66.55 for a comparable device"],["2","ways: text to Braille, and Braille to speech"]],
+ role:"Co-author. Team work at ZHCET, Aligarh Muslim University.",tags:["Arduino","solenoids","Bluetooth","ViT + GPT-2 captions","assistive technology"],
+ cap:"A letter arrives over Bluetooth, the Arduino maps it to its dot pattern, and the pins rise.",links:[["Paper (IEEE)","https://doi.org/10.1109/ICSC60394.2023.10441493"]]},
+{id:"opspilot",k:"project",st:"Live demo",title:"OpsPilot",sub:"Delivery-risk forecasting with an AI investigation agent",
+ line:"Ranks about 1,300 parcels in transit each day by late-delivery risk; an agent investigates and a person approves.",big:"40.5%",bigl:"of the daily top 50 were late (4.8% base rate)",
+ problem:"An operations team can't check every parcel in transit. They need a short daily list of the parcels most likely to arrive late, a forecast of when each will arrive, and the evidence to act on each one.",
+ idea:"Three models score every parcel each day: a Kaplan–Meier survival rule per shipping lane, a discrete-time hazard model (XGBoost) and a LambdaMART ranker, combined by averaging their ranks. A LangGraph + Gemini agent investigates one order or a whole lane with evidence tools. Every claim must cite evidence a tool returned, the escalation policy is computed in code, and a person approves before any ticket is created.",
+ result:"On a held-out test period, 40.5% of each day's top 50 were late against a 4.8% base rate: 8.5× better than random and 19.5 points above an XGBoost classifier. Arrival forecasts are typically within 2 days. The agent passes 37 of 37 held-out cases, and the app ships with 251 backend tests and 31 browser journeys.",
+ stats:[["40.5%","of the daily top 50 were late, against a 4.8% base rate"],["8.5×","better than random choice"],["37 / 37","held-out agent cases passed"]],
+ tags:["Kaplan–Meier","XGBoost","LambdaMART","LangGraph","Gemini","FastAPI","PostgreSQL","React","Docker","GitHub Actions"],
+ cap:"Three models rank the parcels, an agent gathers evidence, and a person approves.",links:[["Live demo","https://opspilot-web-hj6k.onrender.com"],["Code","https://github.com/Devansh09112002/OpsPilot"]]},
+{id:"tabletennis",k:"project",st:"Project",title:"Table tennis analytics",sub:"Video and audio AI for match analysis",
+ line:"Finds and tracks players, follows the ball at 2× real time, and tells racket hits from table bounces by sound.",big:"90%",bigl:"hit-sound accuracy, racket vs table",
+ problem:"Coaches want match statistics from ordinary broadcast video, but labelling players and a small, fast ball by hand doesn't scale.",
+ idea:"CLIP scores frames to keep only live play. Grounding DINO auto-labels players to fine-tune a YOLOv11 detector, tracked with re-identification. A spatio-temporal 3D U-Net segments the ball, filtered by where the players are, and a CNN on MFCC features separates racket hits from table bounces. Player positions become movement heatmaps.",
+ result:"Ball tracking runs at 2× real time, and the audio model reaches 90% test accuracy across 43K clips.",
+ stats:[["2×","real-time ball tracking"],["90%","test accuracy on hit sounds"],["43K","audio clips"]],
+ tags:["CLIP","Grounding DINO","YOLOv11","3D U-Net","MFCC","OpenCV","librosa"],
+ cap:"Players are detected and tracked, the ball's path is followed, and each hit is classified from sound.",links:[["Code","https://github.com/Devansh09112002/Intelligent-Table-Tennis-Analytics-for-Enhanced-Performance-Tracking"]]},
+{id:"tinystories",k:"project",st:"Project",title:"Small LMs on TinyStories",sub:"Four language-model designs trained from scratch",
+ line:"Pretrained four small LMs from scratch; the token compressor halves GPU memory.",big:"50%",bigl:"less GPU memory than a GPT-2-style baseline",
+ problem:"Do you need a large transformer to write a coherent short story? And can a transformer be made cheaper in memory?",
+ idea:"We trained four models from scratch on TinyStories: a baseline transformer, a contrastive transformer that penalises shuffled sentence order, a compressor that encodes token pairs into single vectors before the transformer trunk and decodes them after, and an attention-free autoregressive MLP.",
+ result:"The compressor's trunk sees half as many positions, using up to 50% less GPU memory than a GPT-2-style baseline and fitting 2× larger batches. The contrastive model at width 256 matched a standard model twice as wide on most LLM-judged qualities, and even the simple MLP wrote fluent stories.",
+ stats:[["50%","less GPU memory with the compressor"],["2×","larger batches"],["4","architectures pretrained from scratch"]],
+ tags:["PyTorch Lightning","Transformers","BPE","contrastive loss"],
+ cap:"Token pairs are encoded into one vector, the trunk works on half the length, and a decoder expands them back.",links:[["Code","https://github.com/Devansh09112002/SLM-Tiny-stories"]]}
+];
+const SK=[
+ ["Training and adapting large models","8B models, multi-GPU",["PyTorch","Hugging Face Transformers","PEFT","LoRA / QLoRA","4-bit quantisation","H100 / A100 / RTX 5090"],["diffusiongrow","commitment"]],
+ ["Evaluation and interpretability","measuring what models really do",["causal interventions","sparse autoencoders","controlled ablations","bootstrap confidence intervals","preregistered predictions"],["clovis","resae","cods"]],
+ ["Optimisation and modelling","",["max-flow","linear programming","survival analysis","learning-to-rank","XGBoost"],["etm","opspilot"]],
+ ["Agents and production ML","from model to deployed product",["LangGraph","Gemini","FastAPI","PostgreSQL","React","Docker","GitHub Actions","pytest"],["opspilot"]],
+ ["Edge AI and hardware","small models on small devices",["TinyML","int8 quantisation","Raspberry Pi","FPGA","Arduino","mmWave radar","FFT","ROS / RViz"],["radar","radarcnn","fpga","braille"]],
+ ["Vision, audio and signals","",["OpenCV","YOLOv11","Grounding DINO","CLIP","3D U-Net","MFCC","librosa"],["tabletennis","acoustic"]],
+ ["Languages and data","",["Python","C / C++","SQL","Bash","Pandas","NumPy","scikit-learn","Linux","Git"],[]]
+];
+const EMAIL="devansh.chaudhary@research.iiit.ac.in";
+
+/* ---------- svg helpers ---------- */
+const NS="http://www.w3.org/2000/svg";
+function el(p,tag,a,txt){const e=document.createElementNS(NS,tag);if(a)for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e}
+const R=(p,x,y,w,h,c,rx)=>el(p,"rect",{x,y,width:w,height:h,rx:rx==null?4:rx,class:c});
+const T=(p,x,y,s,c,an)=>el(p,"text",{x,y,class:c||"t","text-anchor":an||"start"},s);
+const L=(p,x1,y1,x2,y2,c,w)=>el(p,"line",{x1,y1,x2,y2,class:c,"stroke-width":w||2,"stroke-linecap":"round"});
+const C=(p,cx,cy,r,c)=>el(p,"circle",{cx,cy,r,class:c});
+const P=(p,d,c,w)=>el(p,"path",{d,class:c,"stroke-width":w==null?2:w,"stroke-linecap":"round","stroke-linejoin":"round"});
+const cl=(x,a=0,b=1)=>x<a?a:x>b?b:x;
+const rp=(t,a,b)=>cl((t-a)/(b-a));
+const ez=u=>u<.5?2*u*u:1-((2-2*u)**2)/2;
+const lp=(a,b,u)=>a+(b-a)*u;
+const pd=pts=>"M"+pts.map(q=>q[0]+" "+q[1]).join(" L");
+function on(pts,u){let tot=0;const s=[];for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);s.push(d);tot+=d}let r=u*tot;for(let i=0;i<s.length;i++){if(r<=s[i]||i===s.length-1){const k=s[i]?cl(r/s[i]):0;return[lp(pts[i][0],pts[i+1][0],k),lp(pts[i][1],pts[i+1][1],k)]}r-=s[i]}return pts[0]}
+const mv=(c,q)=>{c.setAttribute("cx",q[0]);c.setAttribute("cy",q[1])};
+const cls=(e,c)=>{if(e.getAttribute("class")!==c)e.setAttribute("class",c)};
+const txt=(e,s)=>{if(e.textContent!==s)e.textContent=s};
+function cap(g,list){const e=T(g,20,28,"","t");return t=>{let s=list[0][1];for(const q of list)if(t>=q[0])s=q[1];txt(e,s)}}
+/* dots that flow along a path, each with a short fading trail */
+function flow(g,pts,n,c,sp,off){const ds=[];for(let k=0;k<n;k++){const a=C(g,0,0,2.4,c),b=C(g,0,0,3.3,c),d=C(g,0,0,4.6,c);ds.push([d,b,a])}
+ return(t,o)=>{o=o==null?1:o;ds.forEach(([d,b,a],k)=>{const u=(t*sp+k/n+(off||0))%1;mv(d,on(pts,u));mv(b,on(pts,Math.max(0,u-.018)));mv(a,on(pts,Math.max(0,u-.036)));d.style.opacity=o;b.style.opacity=.5*o;a.style.opacity=.25*o})}}
+/* body postures for the radar works: head, neck, hip, knee L, foot L, knee R, foot R, hand L, hand R */
+const PS=[
+ [[0,-80],[0,-62],[0,0],[-6,40],[-8,78],[6,40],[8,78],[-16,-14],[16,-14]],
+ [[-16,-52],[-16,-34],[-16,22],[24,22],[26,64],[30,25],[32,66],[4,8],[10,5]],
+ [[-80,54],[-62,54],[0,54],[40,51],[80,51],[40,58],[80,58],[-30,46],[-30,62]],
+ [[50,-36],[36,-28],[0,0],[-4,40],[-6,78],[4,40],[6,78],[46,22],[56,18]]];
+const SG=[[1,2],[2,3],[3,4],[2,5],[5,6],[1,7],[1,8]],NM=["Standing","Sitting","Lying","Bending"];
+function pose(t){const i=Math.floor(t/3)%4,u=ez(rp(t%3,2.2,3)),A0=PS[i],B0=PS[(i+1)%4];return{J:A0.map((p,k)=>[lp(p[0],B0[k][0],u),lp(p[1],B0[k][1],u)]),i,u,cur:u>.5?(i+1)%4:i}}
+function cloud(g,c){const pts=[];SG.forEach((s,si)=>{for(let j=0;j<6;j++){const n=pts.length;pts.push({s:si,f:(j+.5)/6,jx:((n*37)%11-5)*1.1,jy:((n*53)%9-4)*1.1,z:((n*29)%13-6)*2.4,c:C(g,0,0,2.7,c)})}});for(let j=0;j<6;j++){const n=pts.length;pts.push({h:j,z:((n*29)%13-6),c:C(g,0,0,2.7,c)})}return pts}
+function ptAt(o,J,t,n){let q;if(o.h!=null){const an=o.h/6*Math.PI*2;q=[J[0][0]+Math.cos(an)*11,J[0][1]+Math.sin(an)*11]}else{const[a,b]=SG[o.s];q=[lp(J[a][0],J[b][0],o.f)+o.jx,lp(J[a][1],J[b][1],o.f)+o.jy]}return[q[0]+Math.sin(t*6+n)*.9,q[1]+Math.cos(t*5+n*1.3)*.9]}
+const slab=(g,x,cy,h,c)=>P(g,`M${x} ${cy-h/2+10} L${x+24} ${cy-h/2-4} L${x+24} ${cy+h/2-18} L${x} ${cy+h/2-4} Z`,c,0);
+
+/* ---------- animations (viewBox 600 x 300) ---------- */
+const A={};
+
+A.diffusiongrow={d:10,still:8,mk(g){
+ const cp=cap(g,[[0,"Starts as an exact copy of the pretrained model"],[2.5,"Grows a small trainable branch; the original stays frozen"],[4.6,"A gate mixes both paths at each noise level"]]);
+ const pa=[[62,150],[110,150],[140,92],[170,92],[380,92],[408,92],[428,134],[470,150],[538,150]];
+ const pb=[[62,150],[110,150],[140,208],[170,208],[380,208],[408,208],[428,166],[470,150],[538,150]];
+ P(g,pd(pa),"o om");const lb=P(g,pd(pb),"o oa");
+ const fa=flow(g,pa,4,"k",.2,0),fb=flow(g,pb,4,"a",.2,.125);
+ const perm=[3,0,5,1,4,2],ins=perm.map((q,i)=>R(g,34,58+i*32,28,26,"k"));
+ for(let i=0;i<6;i++)R(g,540,58+i*32,28,26,"k");
+ T(g,48,272,"noisy text","tm","middle");T(g,554,272,"clean text","tm","middle");
+ R(g,170,60,210,64,"p ok",8).setAttribute("stroke-width",2);
+ T(g,275,88,"Pretrained layers","t","middle");T(g,275,108,"frozen, never updated","tm","middle");
+ const tb=el(g,"g");R(tb,170,176,210,64,"a2 oa",8).setAttribute("stroke-width",2);
+ T(tb,275,204,"New trainable branch","t","middle");T(tb,275,224,"learns the new domain","tm","middle");
+ C(g,440,150,28,"p ok").setAttribute("stroke-width",2);T(g,440,155,"gate","t","middle");
+ R(g,410,188,60,8,"m",2);const ga=R(g,410,188,0,8,"a",2);
+ T(g,170,272,"noise level","tm");L(g,262,267,380,267,"ol",4);const kn=C(g,380,267,7,"a");
+ return t=>{cp(t);
+  const gr=ez(rp(t,2.5,4.2));tb.style.opacity=.12+.88*gr;lb.style.opacity=.15+.85*gr;
+  const n=t<4.6?.6:lp(1,.05,ez(rp(t,4.6,9.4)));
+  kn.setAttribute("cx",lp(262,380,n));
+  ins.forEach((r,i)=>cls(r,perm[i]<Math.round(n*6)?"s ol":"k"));
+  const sh=gr*(.26+.14*n);ga.setAttribute("width",60*sh);ga.setAttribute("x",470-60*sh);
+  fa(t,1);fb(t,gr);
+ }}};
+
+A.commitment={d:11,still:9.5,mk(g){
+ T(g,20,28,"Both runs fill in masked words over many steps","t");
+ const words=["leaves","use","light","to","make","food","for","growth"],cs=[.22,.5,.36,.7,.6,.84,.46,.93];
+ const lanes=[{y:66,a:.1,l:"A",n:"Standard decoding",note:"answer fixed before its reasoning"},{y:178,a:.55,l:"C",n:"With TCD: answer held open for the first third",note:"answer chosen with the reasoning in view"}];
+ const q=lanes.map(o=>{T(g,20,o.y-10,o.n,"ts");
+  const ti=words.map((w,i)=>{const x=20+i*52;return[R(g,x,o.y,48,38,"s ol",5),T(g,x+24,o.y+24,w,"tw","middle")]});
+  return{ti,ar:R(g,446,o.y,120,38,"s ol",5),at:T(g,506,o.y+25,"","tm","middle"),nt:T(g,566,o.y+58,"","tm","end")}});
+ L(g,20,272,566,272,"ol",6);const fl=L(g,20,272,20,272,"oa",6);
+ L(g,202,262,202,282,"ok",2);T(g,206,295,"first third","tm");T(g,566,295,"decoding steps","tm","end");
+ return t=>{const p=rp(t,.6,8.6);fl.setAttribute("x2",20+546*p);
+  q.forEach((o,j)=>{const ln=lanes[j];
+   o.ti.forEach(([r,x],i)=>{const c=p>=cs[i];cls(r,c?"k":"s ol");x.style.opacity=c?1:0});
+   const c=p>=ln.a,held=j===1&&p<1/3;
+   cls(o.ar,c?"a":held?"s oa":"s ol");o.ar.setAttribute("stroke-dasharray",held?"5 4":"none");
+   txt(o.at,c?ln.l:held?"held open":"answer ?");cls(o.at,c?"tw tl":held?"ta":"tm");
+   txt(o.nt,c?ln.note:"");
+  })}}};
+
+A.clovis={d:11,still:10.2,mk(g){
+ const cp=cap(g,[[0,"Greedy decoding can be saved and resumed, so swap the image mid-way"],[4.2,"Probe every step: how much does the image still act directly?"],[8.4,"The direct effect fades while a quarter of the answer is still open"]]);
+ const ico=(y,c)=>{R(g,20,y,30,22,c,4);P(g,`M22 ${y+20} L31 ${y+9} L38 ${y+16} L42 ${y+12} L48 ${y+20} Z`,"p",0)};
+ ico(48,"k");T(g,56,64,"real","ts");ico(112,"a");T(g,56,128,"other","ts");T(g,20,96,"resumed","ts");
+ const X=i=>120+i*31,r2=[];
+ for(let i=0;i<14;i++){R(g,X(i),48,28,22,"k",4);r2.push(R(g,X(i),80,28,22,"k",4));R(g,X(i),112,28,22,"a",4)}
+ const sw=L(g,0,40,0,142,"ok",2);sw.setAttribute("stroke-dasharray","4 4");const swl=T(g,0,156,"swap","tm","middle");
+ L(g,120,264,552,264,"ok",2);T(g,552,284,"decoding step","tm","end");
+ const de=P(g,"","o oa",3),ie=P(g,"","o ok",2.5);
+ const dl=T(g,552,0,"","ta","end"),il=T(g,552,0,"","ts","end");
+ const big=T(g,20,198,"","tb"),sm=T(g,20,218,"","tm"),sm2=T(g,20,236,"","tm");
+ const DE=p=>.92*(1-.86*ez(cl((p-.15)/.75))),IE=p=>.12+.55*ez(cl((p-.1)/.8));
+ return t=>{cp(t);
+  const p=rp(t,.4,8.6),s=Math.max(1,Math.round(p*13));
+  r2.forEach((r,i)=>cls(r,i<s?"a":"k"));
+  const x=X(s)-1.5;sw.setAttribute("x1",x);sw.setAttribute("x2",x);swl.setAttribute("x",x);
+  let a="",b="";const n=Math.max(2,Math.round(p*40));
+  for(let k=0;k<=n;k++){const q=k/40,xx=120+q*432;a+=(k?" L":"M")+xx.toFixed(1)+" "+(264-DE(q)*84).toFixed(1);b+=(k?" L":"M")+xx.toFixed(1)+" "+(264-IE(q)*84).toFixed(1)}
+  de.setAttribute("d",a);ie.setAttribute("d",b);
+  const e=p>=1;dl.setAttribute("y",264-DE(1)*84-10);il.setAttribute("y",264-IE(1)*84-10);
+  txt(dl,e?"direct":"");txt(il,e?"through the text":"");
+  txt(big,e?"−86%":"");txt(sm,e?"direct effect":"");txt(sm2,e?"27% still open":"");
+ }}};
+
+A.etm={d:10,still:9,mk(g){
+ const cp=cap(g,[[0,"Is any person holding a cup? Three witnesses say yes"],[3,"Delete view 2: two witnesses vanish at once"],[6.2,"Delete view 1: now the question is unanswerable"]]);
+ T(g,24,52,"views","tm");T(g,292,52,"evidence","tm");T(g,430,52,"answer","tm");
+ const vy=[84,154,224];
+ const V=vy.map((y,i)=>{const r=R(g,24,y-22,120,44,"p ok",8);r.setAttribute("stroke-width",2);const lt=T(g,84,y+5,"view "+(i+1),"t","middle");const x=L(g,56,y,112,y,"oa",2.5);return{r,lt,x}});
+ T(g,84,264,"background only","tm","middle");
+ const paths=[[0,0],[1,1],[1,2]].map(([v,w])=>[[144,vy[v]],[292,vy[w]],[328,vy[w]],[430,154]]);
+ const pl=paths.map(pp=>P(g,pd(pp),"o om"));
+ const wit=vy.map(y=>{const c=C(g,310,y,18,"a2 oa");c.setAttribute("stroke-width",2);return c});
+ const ab=R(g,430,130,150,48,"k",8),at=T(g,505,159,"","tw tx","middle");
+ const fl=paths.map((pp,i)=>flow(g,pp,2,"a",.35,i*.17));
+ const big=T(g,580,262,"","tb","end"),sm=T(g,580,284,"","tm","end");
+ return t=>{cp(t);const d1=t>=3,d2=t>=6.2,al=[!d2,!d1,!d1];
+  V.forEach((v,i)=>{const del=(i===1&&d1)||(i===0&&d2);cls(v.r,del?"s ol":"p ok");v.r.setAttribute("stroke-dasharray",del?"6 4":"none");cls(v.lt,del?"tm":"t");v.x.style.opacity=del?1:0});
+  wit.forEach((c,i)=>c.style.opacity=al[i]?1:.25);
+  pl.forEach((p,i)=>p.style.opacity=al[i]?1:.15);
+  fl.forEach((f,i)=>f(t,al[i]?1:0));
+  const ok=al.some(Boolean);cls(ab,ok?"k":"s ol");ab.setAttribute("stroke-dasharray",ok?"none":"6 4");
+  txt(at,ok?"answerable":"unanswerable");cls(at,ok?"tw tx":"t");
+  txt(big,t>=6.8?"margin = 2":"");txt(sm,t>=6.8?"deletions needed, not 3":"");
+ }}};
+
+A.resae={d:12,still:10.8,mk(g){
+ const cp=cap(g,[[0,"Patch the SAE's reconstruction into a frozen model; measure the loss change"],[3.8,"Raise the masking rate: the change flips sign, as if the SAE helped"],[7.8,"KL averaged over the masking schedule does not flip"]]);
+ T(g,24,56,"frozen diffusion LM","tm");
+ for(let i=0;i<5;i++)R(g,24,200-i*32,112,22,"k",5);
+ T(g,80,151,"layer ℓ","tw","middle");
+ L(g,136,147,168,147,"oa",2);L(g,168,115,136,115,"oa",2);
+ const sae=R(g,168,98,64,66,"a2 oa",8);sae.setAttribute("stroke-width",2);T(g,200,136,"SAE","t","middle");
+ const f1=flow(g,[[136,147],[168,147]],1,"a",1,0),f2=flow(g,[[168,115],[136,115]],1,"a",1,.5);
+ const tk=[0,1,2,3,4,5,6,7].map(i=>R(g,24+i*14.3,236,12,12,"s ol",2));
+ const rt=T(g,24,272,"","ts");
+ L(g,290,60,290,232,"ol",1.5);L(g,290,145,590,145,"ok",1.5);
+ T(g,298,60,"loss change, ΔCE","tm");T(g,298,250,"masking rate →","tm");
+ const up=T(g,586,78,"","tm","end"),dn=T(g,586,222,"","ta","end");
+ const kd=P(g,"","o oa",2.5);kd.setAttribute("stroke-dasharray","7 5");const klt=T(g,298,0,"","ta");
+ const cv=P(g,"","o ok",2.5),dot=C(g,0,0,6,"k");
+ const big=T(g,590,272,"","tb","end"),sm=T(g,590,292,"","tm","end");
+ const v=r=>.6*(1-(r/.88)**3),X=r=>290+r*300,Y=q=>145-q*120;
+ return t=>{cp(t);
+  const rate=t<3.8?.05:lp(.05,.99,ez(rp(t,3.8,7.6)));
+  const m=Math.round(rate*8);tk.forEach((r,i)=>cls(r,i<m?"k":"s ol"));txt(rt,"masking rate "+rate.toFixed(2));
+  let d="";const n=Math.max(1,Math.round((rate-.05)/.94*40));for(let k=0;k<=n;k++){const r=.05+k/40*.94;d+=(k?" L":"M")+X(r).toFixed(1)+" "+Y(v(r)).toFixed(1)}cv.setAttribute("d",d);
+  mv(dot,[X(rate),Y(v(rate))]);cls(dot,v(rate)<0?"a":"k");
+  const kl=t>=7.8;
+  txt(up,t>=4.4&&!kl?"raises the loss":"");txt(dn,t>=6.6&&!kl?"lowers the loss":"");
+  kd.setAttribute("d",kl?`M290 ${Y(.35)} L${lp(290,590,ez(rp(t,7.8,9)))} ${Y(.35)}`:"");
+  klt.setAttribute("y",Y(.35)+20);txt(klt,t>=8.6?"KL across the schedule":"");
+  txt(big,t>=9.4?"up to 185×":"");txt(sm,t>=9.4?"rescaled by evaluation choices alone":"");
+  f1(t);f2(t);
+ }}};
+
+A.cods={d:13,still:11.6,mk(g){
+ const cp=cap(g,[[0,"Audit: hide a quarter of the passage. Can the model rebuild it?"],[4.6,"Mitigate: five parts, trained into the late blocks"],[7.2,"After: the same probe, with the whole passage hidden"]]);
+ const X=i=>40+i*44,hid=[6,9],top=[];
+ for(let i=0;i<12;i++)top.push(R(g,X(i),46,40,30,"k",5));
+ T(g,X(0),96,"prompt","tm");T(g,X(4),96,"target passage","tm");
+ const ds=[0,1,2,3,4,5].map(()=>C(g,0,0,4,"a"));
+ R(g,40,108,528,50,"p ok",8).setAttribute("stroke-width",2);
+ T(g,58,138,"Diffusion LM (LLaDA-8B), 64 denoising steps","t");
+ const bd=el(g,"g");R(bd,418,121,136,24,"a",12);T(bd,486,137,"with mitigation","tn","middle");
+ const bot=[];for(let i=4;i<12;i++)bot.push(R(g,X(i),174,40,30,"s ol",5));
+ T(g,X(4),224,"model output","tm");
+ const mp=el(g,"g");R(mp,40,84,528,152,"p ok",10).setAttribute("stroke-width",2);T(mp,60,110,"Mitigation","t");
+ const CH=[["continuation-only corruption","entropy floor"],["confidence-gated suppression","late-block fine-tuning"],["consistency anchor on benign prompts"]];
+ const chips=[];CH.forEach((row,ri)=>{const ws=row.map(s=>s.length*6.6+22),tot=ws.reduce((a,b)=>a+b,0)+(row.length-1)*10;let x=304-tot/2;row.forEach((s,k)=>{const c=el(mp,"g");R(c,x,124+ri*34,ws[k],24,"a2 oa",12);T(c,x+ws[k]/2,140+ri*34,s,"ts","middle");chips.push(c);x+=ws[k]+10})});
+ const big=T(g,20,266,"","tb"),sm=T(g,20,288,"","tm");
+ return t=>{cp(t);const ph=t>=7.2,lt=ph?t-7.2:t,live=ph||t<4.6;bd.style.opacity=ph?1:0;
+  const mo=t>=4.6&&t<7.2?Math.min(rp(t,4.6,4.9),1-rp(t,6.9,7.2)):0;mp.style.opacity=mo;mp.style.display=mo>0?"":"none";
+  chips.forEach((c,i)=>c.style.opacity=t>=4.8+i*.35?1:0);
+  top.forEach((r,i)=>{const m=i>=4&&(ph||hid.includes(i));cls(r,i<4?"m":m?"s oa":"k");r.setAttribute("stroke-dasharray",m?"4 3":"none")});
+  const f=rp(lt,1.4,3.6);
+  bot.forEach((r,j)=>{const i=j+4,o=live&&f>=(j+1)/8;cls(r,!o?"s ol":ph?"m":hid.includes(i)?"a":"k")});
+  ds.forEach((c,k)=>{const u=(lt*.7+k/6)%1;mv(c,[X(4+(k*3)%8)+20,lp(101,172,u)]);c.style.opacity=live&&lt>.4&&lt<3.6?1:0});
+  if(!ph&&t>=3.8&&t<4.6){txt(big,"72.9% recovered");txt(sm,"of hidden tokens, exact top-1 match, with 25% of the passage masked")}
+  else if(ph&&lt>=3.8){txt(big,"0 reconstructions");txt(sm,"of 12 or more tokens in a row, at every tested setting")}
+  else{txt(big,"");txt(sm,"")}
+ }}};
+
+A.radar={d:12,still:9.6,mk(g){
+ const cp=cap(g,[[0,"The radar sees a 3D point cloud, never a picture"],[3.5,"Path 1: an isometric image of the points, 22,500 pixels"],[7,"Path 2: the coordinates themselves, 3,000 numbers"]]);
+ R(g,16,120,28,64,"k",5);for(let i=0;i<3;i++)R(g,21,130+i*17,18,7,"p",1);T(g,30,202,"radar","tm","middle");
+ const wv=[0,1,2].map(()=>P(g,"","o oa"));
+ const cx=120,cy=152,sc=.7,pts=cloud(g,"a");
+ const pI=[[186,152],[200,152],[200,87],[214,87]],pC=[[186,152],[200,152],[200,213],[214,213]];
+ const lI=P(g,pd(pI),"o om"),lC=P(g,pd(pC),"o om");
+ const bI=R(g,214,50,76,74,"p ok",6),bC=R(g,214,176,76,74,"p ok",6);bI.setAttribute("stroke-width",2);bC.setAttribute("stroke-width",2);
+ T(g,252,42,"image","tm","middle");T(g,252,268,"coordinates","tm","middle");
+ const iD=[];for(let k=0;k<48;k++)iD.push(C(g,0,0,1.5,"k"));
+ const rows=[0,1,2,3].map(j=>T(g,252,198+j*15,"","tm","middle"));
+ const qI=[[290,87],[304,87],[304,138],[318,138]],qC=[[290,213],[304,213],[304,162],[318,162]];
+ const mI=P(g,pd(qI),"o om"),mC=P(g,pd(qC),"o om");
+ R(g,318,100,84,100,"k",8);for(let i=0;i<5;i++)R(g,326+i*15,94,9,6,"m",1);
+ T(g,360,146,"Raspberry Pi","tw","middle");T(g,360,164,"int8 model","tw","middle");
+ T(g,424,48,"posture","tm");const out=T(g,424,80,"","tb");
+ T(g,424,122,"peak RAM","tm");
+ T(g,424,144,"image","ts");const vI=T(g,590,144,"","ts","end");R(g,424,150,166,8,"s ol",3);const rI=R(g,424,150,0,8,"m",3);
+ T(g,424,176,"coordinates","ts");const vC=T(g,590,176,"","ts","end");R(g,424,182,166,8,"s ol",3);const rC=R(g,424,182,0,8,"a",3);
+ T(g,424,216,"time per posture","tm");const tm1=T(g,424,238,"","ts"),tm2=T(g,424,258,"","ts");
+ const big=T(g,590,290,"","tb","end");
+ const fI=flow(g,[...pI,...qI],2,"a",.42,0),fC=flow(g,[...pC,...qC],2,"a",.42,.25);
+ const sp=(J,k)=>{const[a,b]=SG[k%7],f=((k*3)%7+.5)/7;return[lp(J[a][0],J[b][0],f),lp(J[a][1],J[b][1],f)]};
+ return t=>{cp(t);
+  wv.forEach((w,k)=>{const r=8+((t*55+k*28)%84),a=.55;w.setAttribute("d",`M${44+r*Math.cos(a)} ${152-r*Math.sin(a)} A${r} ${r} 0 0 1 ${44+r*Math.cos(a)} ${152+r*Math.sin(a)}`);w.style.opacity=Math.max(0,1-r/88)});
+  const ps=pose(t),J=ps.J.map(p=>[cx+p[0]*sc,cy+p[1]*sc]);
+  pts.forEach((o,n)=>mv(o.c,ptAt(o,J,t,n)));
+  iD.forEach((c,k)=>{const o=pts[k%pts.length],q=ptAt(o,ps.J,t,k);mv(c,[252+q[0]*.34,88+q[1]*.34])});
+  rows.forEach((e,j)=>{const q=ps.J[[0,2,4,8][j]];txt(e,`${(q[0]/60+1.5).toFixed(1)} ${(-q[1]/60+1.4).toFixed(1)} ${(2+((j*7)%5)/10).toFixed(1)}`)});
+  txt(out,NM[ps.cur]);
+  const p1=t>=3.5&&t<7,p2=t>=7;
+  lI.style.opacity=mI.style.opacity=p2?.3:1;lC.style.opacity=mC.style.opacity=p1?.3:1;
+  bI.style.opacity=p2?.45:1;bC.style.opacity=p1?.45:1;
+  fI(t,p2?.15:1);fC(t,p1?.15:1);
+  rI.setAttribute("width",166*ez(rp(t,3.6,5)));txt(vI,t>=4.4?"882.3 KB":"");
+  rC.setAttribute("width",t>=7.2?Math.max(2.5,166*4.3/882.3):0);txt(vC,t>=7.6?"4.3 KB":"");
+  txt(tm1,t>=4.6?"image   45 ms":"");txt(tm2,t>=8?"coordinates   1 ms":"");
+  txt(big,t>=8.6?"205× less RAM":"");
+ }}};
+
+A.radarcnn={d:12,still:10.5,mk(g){
+ const cp=cap(g,[[0,"A tripod-mounted 77 GHz radar captures the 3D point cloud"],[3,"Each frame is projected into a 150 × 150 isometric image"],[6,"Three convolution layers (32, 64, 128 filters) name the posture"],[9,"97.1% accuracy, against 82.4% (Bi-LSTM) and 43.8% (MLP)"]]);
+ R(g,14,86,22,40,"k",4);R(g,18,94,14,5,"p",1);R(g,18,104,14,5,"p",1);
+ P(g,"M25 126 L12 250 M25 126 L25 250 M25 126 L38 250","o ok",2);
+ el(g,"ellipse",{cx:114,cy:218,rx:62,ry:9,class:"o ol","stroke-width":2});
+ const pts=cloud(g,"a");
+ const im=R(g,188,112,72,72,"p ok",6);im.setAttribute("stroke-width",2);
+ const iD=[];for(let k=0;k<48;k++)iD.push(C(g,0,0,1.5,"k"));
+ T(g,224,204,"150 × 150","tm","middle");
+ const s1=slab(g,284,150,124,"k"),s2=slab(g,322,150,100,"k"),s3=slab(g,360,150,76,"k");
+ s1.style.opacity=.92;s2.style.opacity=.76;s3.style.opacity=.6;
+ T(g,296,226,"32","tm","middle");T(g,334,214,"64","tm","middle");T(g,372,202,"128","tm","middle");
+ const dn=[];for(let i=0;i<7;i++)dn.push(C(g,410,108+i*14,4,"m"));
+ T(g,410,226,"dense","tm","middle");
+ const lab=["Standing","Sitting","Lying","Bending"];
+ const bars=lab.map((s,i)=>{const y=66+i*32;T(g,440,y+12,s,"ts");R(g,512,y,78,14,"s ol",4);return R(g,512,y,0,14,"m",4)});
+ const cg=el(g,"g");
+ const cmp=[["CNN",.971],["Bi-LSTM",.824],["MLP",.438]].map(([s,v],i)=>{const y=222+i*22;T(cg,440,y+11,s,"ts");R(cg,512,y,78,12,"s ol",3);return{r:R(cg,512,y,0,12,i?"m":"a",3),v}});
+ const fd=flow(g,[[172,158],[188,148],[260,148],[284,150],[384,150],[410,150],[436,150]],3,"a",.6,0);
+ const pr=c=>lab.map((s,j)=>j===c?.9:[.05,.03,.02][(j+c)%3]);
+ return t=>{cp(t);
+  const ps=pose(t),th=Math.sin(t*.55)*.75,co=Math.cos(th),si=Math.sin(th);
+  pts.forEach((o,n)=>{const q=ptAt(o,ps.J,t,n);mv(o.c,[114+(q[0]*co+o.z*si)*.74,158+q[1]*.74])});
+  iD.forEach((c,k)=>{const o=pts[k%pts.length],q=ptAt(o,ps.J,t,k);mv(c,[224+q[0]*.34,148+q[1]*.34])});
+  const a=pr(ps.i),b=pr((ps.i+1)%4);
+  bars.forEach((r,j)=>{r.setAttribute("width",78*lp(a[j],b[j],ps.u));cls(r,j===ps.cur?"a":"m")});
+  dn.forEach((c,i)=>cls(c,(Math.floor(t*4)+i)%3===0?"a":"m"));
+  cg.style.opacity=rp(t,8.8,9.4);cmp.forEach(o=>o.r.setAttribute("width",78*o.v*ez(rp(t,9,10.2))));
+  fd(t);
+ }}};
+
+A.fpga={d:10,still:8.2,mk(g){
+ const cp=cap(g,[[0,"The radar sends a rising chirp; the echo returns a little later"],[3.4,"Mixing them gives a beat signal whose frequency grows with distance"],[6.4,"On the FPGA: FFT, power spectrum, peak, range, in 12.6 µs"]]);
+ L(g,20,134,590,134,"ol",3);
+ const car=(p,x,c)=>{P(p,`M${x} 124 L${x} 108 L${x+12} 105 L${x+22} 92 L${x+46} 92 L${x+56} 105 L${x+66} 108 L${x+66} 124 Z`,c,0);C(p,x+16,126,7,"k");C(p,x+50,126,7,"k");C(p,x+16,126,3,"p");C(p,x+50,126,3,"p")};
+ const ego=el(g,"g");car(ego,20,"m");C(ego,87,112,4.5,"a");
+ const tg=el(g,"g");car(tg,0,"k");
+ const tx=[0,1,2].map(()=>P(g,"","o oa",2)),rx=[0,1,2].map(()=>P(g,"","o om",2));
+ const dim=L(g,92,70,300,70,"om",1.5),dl=T(g,0,62,"","ts","middle");
+ T(g,20,164,"beat signal","tm");R(g,20,172,128,80,"p ol",6);const bw=P(g,"","o oa",2);
+ R(g,164,148,282,118,"s ol",10);T(g,176,166,"FPGA · pipelined radix-2 FFT","tm");
+ const fd=flow(g,[[148,212],[164,212],[164,194],[178,194],[422,194],[460,194]],2,"a",.55,0);
+ const bl=[["FFT",178],["|X|²",264],["peak",350]].map(([s,x])=>[R(g,x,176,72,36,"k",6),T(g,x+36,199,s,"tw","middle")]);
+ L(g,250,194,264,194,"om",2);L(g,336,194,350,194,"om",2);
+ const sb=[];for(let i=0;i<20;i++)sb.push(R(g,180+i*12.6,256,8,0,"m",2));
+ L(g,422,194,460,194,"om",2);
+ R(g,460,166,130,62,"k",8);const ol=T(g,525,206,"","tb","middle");T(g,525,246,"range on screen","tm","middle");
+ const nz=i=>((i*37)%7)/7;
+ return t=>{cp(t);
+  const d=3.6+2.7*Math.sin(t/10*2*Math.PI),xt=124+d*62;
+  tg.setAttribute("transform",`translate(${xt} 0)`);
+  const span=xt-92;
+  tx.forEach((w,k)=>{const r=4+((t*170+k*span/3)%span),a=Math.min(.9,16/r);w.setAttribute("d",`M${92+r*Math.cos(a)} ${112-r*Math.sin(a)} A${r} ${r} 0 0 1 ${92+r*Math.cos(a)} ${112+r*Math.sin(a)}`);w.style.opacity=Math.max(0,1-r/span)*.9});
+  rx.forEach((w,k)=>{const r=4+((t*170+k*span/3+span/6)%span),a=Math.min(.9,16/r);w.setAttribute("d",`M${xt-r*Math.cos(a)} ${112-r*Math.sin(a)} A${r} ${r} 0 0 0 ${xt-r*Math.cos(a)} ${112+r*Math.sin(a)}`);w.style.opacity=Math.max(0,1-r/span)*.7});
+  dim.setAttribute("x2",xt);dl.setAttribute("x",(92+xt)/2);txt(dl,d.toFixed(2)+" m");
+  const cyc=1+d*.9;let s="";for(let x=24;x<=144;x+=2){s+=(x===24?"M":" L")+x+" "+(212-26*Math.sin(2*Math.PI*cyc*(x-24)/120+t*6)).toFixed(1)}bw.setAttribute("d",s);
+  bw.style.opacity=rp(t,2.6,3.4);
+  const ph=(t*1.1)%1;bl.forEach(([r,x],i)=>{const h=t>=4&&Math.floor(ph*3)===i;cls(r,h?"a":"k");cls(x,h?"tn":"tw")});
+  const on=rp(t,4.2,5),b=1+(d-.9)/5.4*17;
+  sb.forEach((r,i)=>{const pk=Math.exp(-(((i-b)/.8)**2)),h=on*(3+4*nz(i)+30*pk);r.setAttribute("height",h);r.setAttribute("y",256-h);cls(r,pk>.5?"a":"m")});
+  txt(ol,t>=5.6?d.toFixed(2)+" m":"");
+  fd(t,rp(t,3.4,4));
+ }}};
+
+A.acoustic={d:11,still:9.8,mk(g){
+ const cp=cap(g,[[0,"Speech with a dog bark behind it, mixed at SNR 15"],[2.6,"FFT: keep the band where the noise dominates"],[4.6,"IFFT splits the recording into speech and noise"],[6.6,"MFCC features go to a CNN, which names the noise"]]);
+ T(g,20,52,"recording","tm");const w1=P(g,"","o ok",1.6);
+ T(g,226,52,"spectrum","tm");const band=R(g,324,58,52,64,"a2",4);
+ const sb=[];for(let i=0;i<22;i++)sb.push(R(g,226+i*8.4,120,6,0,"m",1.5));
+ L(g,224,121,412,121,"ol",2);
+ T(g,432,52,"speech","tm");const w2=P(g,"","o om",1.6);
+ T(g,432,100,"noise","tm");const w3=P(g,"","o oa",1.8);
+ T(g,20,152,"MFCC · 40 × 173","tm");
+ const cells=[];for(let c=0;c<16;c++)for(let r=0;r<7;r++)cells.push({c,r,e:R(g,20+c*17,160+r*15,15,13,"k",2)});
+ const s1=slab(g,320,212,96,"k"),s2=slab(g,354,212,74,"k"),s3=slab(g,388,212,52,"k");
+ s1.style.opacity=.9;s2.style.opacity=.7;s3.style.opacity=.5;
+ T(g,366,284,"CNN","tm","middle");
+ const pv=[.9,.06,.04];
+ const ob=["Dog bark","Siren","Drilling"].map((s,i)=>{const y=168+i*30;T(g,440,y+12,s,"ts");R(g,520,y,70,14,"s ol",4);return R(g,520,y,0,14,i?"m":"a",4)});
+ const acc=T(g,590,284,"","ta","end");
+ const fd=flow(g,[[294,212],[320,212],[412,206],[436,200]],3,"a",.6,0);
+ const nz=i=>((i*37)%9)/9;
+ return t=>{cp(t);
+  let d1="";for(let x=20;x<=200;x+=2){const sp=Math.sin(x*.21+t*6)*(10*Math.max(0,Math.sin(x*.035+t*1.3))),bk=16*Math.exp(-(((x-60-((t*40)%120))/7)**2))*Math.sin(x*1.3);d1+=(x===20?"M":" L")+x+" "+(86-sp-bk).toFixed(1)}w1.setAttribute("d",d1);
+  const f=rp(t,1.2,2.2),sel=rp(t,2.6,3.2);band.style.opacity=.9*sel;
+  sb.forEach((r,i)=>{const sp=Math.exp(-(((i-5)/2.6)**2)),nb=Math.exp(-(((i-14)/1.8)**2)),h=f*(4+5*nz(i)+34*sp+30*nb*(.8+.2*Math.sin(t*5+i)));r.setAttribute("height",h);r.setAttribute("y",120-h);cls(r,sel>.5&&i>=12&&i<=16?"a":"m")});
+  const o2=rp(t,4.6,5.4);w2.style.opacity=w3.style.opacity=o2;
+  let d2="",d3="";for(let x=432;x<=590;x+=2){d2+=(x===432?"M":" L")+x+" "+(76-Math.sin(x*.18+t*5)*8*Math.max(.2,Math.sin(x*.04+t))).toFixed(1);d3+=(x===432?"M":" L")+x+" "+(124-14*Math.exp(-(((x-470-((t*40)%120))/7)**2))*Math.sin(x*1.3)-Math.sin(x*1.7+t*9)*1.5).toFixed(1)}
+  w2.setAttribute("d",d2);w3.setAttribute("d",d3);
+  const k=rp(t,6.6,8.2)*16;
+  cells.forEach(o=>{const v=(Math.sin(o.c*1.3+o.r*2.1)+Math.sin(o.c*.7-o.r*1.7)+2)/4;o.e.style.opacity=o.c<k?(.12+.8*v):0});
+  fd(t,rp(t,8.2,8.6));
+  ob.forEach((r,i)=>r.setAttribute("width",70*pv[i]*ez(rp(t,8.6,9.4))));
+  txt(acc,t>=9.2?"90.4% test accuracy":"");
+ }}};
+
+A.braille={d:10,still:7.6,mk(g){
+ const cp=cap(g,[[0,"Text arrives over Bluetooth from a phone or laptop"],[3.4,"The Arduino maps each letter to its six-dot pattern"],[6.8,"Relays fire the solenoids: the pins rise, and the speaker says it"]]);
+ const W="hello",D={h:[1,2,5],e:[1,5],l:[1,2,3],o:[1,3,5]};
+ R(g,20,62,72,140,"k",10);R(g,26,76,60,104,"p",4);C(g,56,191,4,"m");
+ const lt=[...W].map((ch,i)=>T(g,34+i*11,132,ch,"ts"));
+ T(g,56,224,"phone","tm","middle");
+ P(g,"M111 92 L121 102 L116 107 L116 85 L121 90 L111 100","o oa",2);
+ const fl=flow(g,[[92,130],[140,130]],2,"a",1.6,0);
+ R(g,140,92,92,76,"k",8);for(let i=0;i<8;i++)R(g,146+i*10,86,6,6,"m",1);
+ T(g,186,128,"Arduino","tw","middle");T(g,186,146,"UNO","tw","middle");
+ const code=T(g,186,198,"","ts","middle");
+ L(g,232,130,250,130,"om",2);
+ const rl=[0,1,2,3,4,5].map(k=>R(g,254+(k<3?0:22),104+(k%3)*24,16,16,"s ol",3));
+ T(g,273,192,"relays","tm","middle");
+ L(g,294,130,318,130,"om",2);
+ R(g,318,64,124,176,"s ol",14);
+ const pins=[0,1,2,3,4,5].map(k=>{const x=k<3?352:408,y=104+(k%3)*48;C(g,x,y,17,"p ol");return C(g,x,y,11,"s ol")});
+ const lab=T(g,380,264,"","ts","middle");
+ P(g,"M466 138 L478 138 L494 124 L494 176 L478 162 L466 162 Z","k",0);
+ const wv=[0,1,2].map(()=>P(g,"","o oa",2.5));
+ T(g,494,204,"speaker","tm","middle");
+ const sp=T(g,590,160,"","tb","end");
+ return t=>{cp(t);
+  const L0=Math.floor(t/2)%5,u=t%2,ch=W[L0],ds=D[ch];
+  lt.forEach((e,i)=>cls(e,i===L0?"ta":"ts"));
+  fl(t,u<.6?1:0);
+  txt(code,u>=.6?ch+" → "+[1,2,3,4,5,6].map(k=>ds.includes(k)?1:0).join(""):"");
+  const up=u>=1;
+  rl.forEach((r,k)=>cls(r,up&&ds.includes(k+1)?"a":"s ol"));
+  pins.forEach((c,k)=>{const on=up&&ds.includes(k+1);cls(c,on?"a":"s ol");c.setAttribute("r",on?13.5:11)});
+  txt(lab,up?"dots "+ds.join(" · "):"");
+  wv.forEach((w,k)=>{if(u<1.2){w.style.opacity=0;return}const ph=((u-1.2)*1.6+k/3)%1,r=10+ph*28,a=.7;w.setAttribute("d",`M${496+r*Math.cos(a)} ${150-r*Math.sin(a)} A${r} ${r} 0 0 1 ${496+r*Math.cos(a)} ${150+r*Math.sin(a)}`);w.style.opacity=1-ph});
+  txt(sp,u>=1.2?`"${ch}"`:"");
+ }}};
+
+A.opspilot={d:12,still:10.6,mk(g){
+ const cp=cap(g,[[0,"Three models score every parcel in transit; their ranks are averaged"],[3.6,"An agent investigates the riskiest, citing only real evidence"],[7.4,"A person approves before any ticket is created"]]);
+ const rk=[.31,.82,.12,.55,.07,.91,.24,.38,.66,.15,.47,.03,.73,.2,.58,.1,.86,.29,.41,.05,.62,.18,.35,.77];
+ const ord=rk.map((v,i)=>i).sort((a,b)=>rk[b]-rk[a]),rank=[];ord.forEach((i,r)=>rank[i]=r);
+ const G=i=>[20+(i%4)*33,52+Math.floor(i/4)*27];
+ const tl=rk.map(()=>R(g,0,0,30,22,"k",4));
+ T(g,20,236,"parcels in transit","tm");
+ const md=["Kaplan–Meier","Hazard model","LambdaMART"].map((s,i)=>{const y=56+i*42,r=R(g,168,y,124,30,"p ol",15);r.setAttribute("stroke-width",2);T(g,230,y+20,s,"ts","middle");return r});
+ T(g,230,200,"ranks averaged","tm","middle");
+ R(g,306,52,146,160,"p ok",10).setAttribute("stroke-width",2);
+ T(g,379,76,"Investigation agent","ts","middle");T(g,379,93,"LangGraph + Gemini","tm","middle");
+ const items=["tracking history","lane delays","evidence cited"].map((s,i)=>{const y=122+i*26;R(g,318,y-12,16,16,"s ol",3);T(g,342,y+1,s,"tm");return P(g,`M321 ${y-4} L325 ${y} L332 ${y-9}`,"o oa",3)});
+ R(g,468,52,122,160,"p ok",10).setAttribute("stroke-width",2);
+ C(g,496,84,10,"k");P(g,"M482 112 Q496 92 510 112 Z","k",0);T(g,518,90,"ops lead","tm");
+ const btn=R(g,480,128,98,32,"s ol",16),bt=T(g,529,149,"Approve","ts","middle");
+ const tk=el(g,"g");R(tk,488,174,82,26,"k",4);T(tk,529,191,"ticket","tw","middle");
+ const f1=flow(g,[[152,120],[168,120]],1,"a",1.2,0),f2=flow(g,[[292,132],[306,132]],1,"a",1.2,0),f3=flow(g,[[452,144],[480,144]],1,"a",1.2,0);
+ const big=T(g,20,282,"","tb"),sm=T(g,590,282,"","tm","end");
+ return t=>{cp(t);
+  const u=ez(rp(t,.6,2.8));
+  tl.forEach((r,i)=>{const a=G(i),b=G(rank[i]);r.setAttribute("x",lp(a[0],b[0],u));r.setAttribute("y",lp(a[1],b[1],u));const f=t>2.9&&rank[i]<4;cls(r,f?"a":"k");r.style.opacity=f?1:.16+.7*rk[i]});
+  md.forEach((r,i)=>cls(r,t>=.6+i*.6&&t<3.6?"a2 oa":"p ol"));
+  items.forEach((c,i)=>c.style.opacity=t>=4.6+i?1:0);
+  const ap=t>=9.2;cls(btn,ap?"a":"s ol");txt(bt,ap?"Approved":"Approve");cls(bt,ap?"tn":"ts");tk.style.opacity=t>=9.6?1:0;
+  f1(t,t<3?1:0);f2(t-3.6,t>=3.6&&t<4.6?1:0);f3(t-7.4,t>=7.4&&t<8.6?1:0);
+  const e=t>=9.8;txt(big,e?"40.5% late in the top 50":"");txt(sm,e?"against a 4.8% base rate":"");
+ }}};
+
+A.tabletennis={d:8,still:1.3,mk(g){
+ T(g,20,28,"Find the players, track the ball, hear every hit","t");
+ R(g,120,196,360,8,"k",2);L(g,150,204,150,234,"ok",3);L(g,450,204,450,234,"ok",3);R(g,298,174,4,22,"k",1);
+ const pl=[30,500].map((x,i)=>{const gg=el(g,"g");const b=R(gg,x,70,70,160,"o oa",6);b.setAttribute("stroke-dasharray","6 4");b.setAttribute("stroke-width",2);T(gg,x,62,"player "+(i+1),"ta");C(gg,x+35,100,12,"k");P(gg,`M${x+35} 112 L${x+35} 170 M${x+35} 170 L${x+22} 222 M${x+35} 170 L${x+48} 222 M${x+35} 126 L${i?x+10:x+60} 140`,"o ok",4);C(gg,i?x+6:x+64,142,7,"a2 oa");return gg});
+ const S=[[[104,142],[380,196],70],[[380,196],[496,142],40],[[496,142],[220,196],70],[[220,196],[104,142],40]];
+ const bp=tt=>{const c=((tt%4)+4)%4,k=Math.floor(c),u=c-k,[a,b,h]=S[k];return[lp(a[0],b[0],u),lp(a[1],b[1],u)-h*Math.sin(Math.PI*u)]};
+ const tr=[1,2,3,4,5,6,7,8].map(k=>{const c=C(g,0,0,3.2-k*.2,"a");c.style.opacity=.55-k*.06;return c});
+ const ball=C(g,0,0,6,"a");
+ T(g,24,276,"audio","tm");
+ const wv=P(g,"","o ok",1.5),lb=[0,1,2].map(()=>T(g,0,248,"","ts","middle"));
+ return t=>{
+  pl.forEach((p,i)=>p.setAttribute("transform",`translate(0 ${Math.sin(t*2+i*1.7)*5})`));
+  mv(ball,bp(t));tr.forEach((c,k)=>mv(c,bp(t-(k+1)*.035)));
+  const ev=[0,1,2].map(j=>Math.floor(t)-j),par=e=>((e%2)+2)%2;
+  let d="";for(let x=70;x<=580;x+=4){let y=0;for(const e of ev){const xe=580-(t-e)*240;y+=Math.exp(-(((x-xe)/7)**2))*(par(e)===0?24:15)}d+=(x===70?"M":" L")+x+" "+(272-y*Math.sin(x*1.7)-Math.sin(x*.9+t*20)*1.5).toFixed(1)}
+  wv.setAttribute("d",d);
+  ev.forEach((e,j)=>{const xe=580-(t-e)*240,l=lb[j];l.setAttribute("x",xe);txt(l,xe>=96?(par(e)===0?"racket":"table"):"")});
+ }}};
+
+A.tinystories={d:9,still:7.5,mk(g){
+ const cp=cap(g,[[0,"The compressor merges token pairs before the transformer"],[3.4,"Half the sequence length: up to half the GPU memory"]]);
+ const wd=["Once","upon","a","time","there","was","a","little","cat","who","liked","to"];
+ const tk=wd.map(w=>{const gg=el(g,"g");R(gg,0,0,42,28,"p ok",5).setAttribute("stroke-width",1.5);T(gg,21,19,w,"ts","middle");return gg});
+ const mg=[0,1,2,3,4,5].map(k=>{const gg=el(g,"g");R(gg,24+k*92,112,88,30,"a",6);T(gg,24+k*92+44,132,wd[2*k]+" "+wd[2*k+1],"tw","middle");return gg});
+ R(g,24,172,552,40,"k",8);T(g,300,197,"Transformer trunk: 6 positions instead of 12","tw","middle");
+ T(g,200,232,"GPU memory","tm");
+ T(g,24,251,"GPT-2-style baseline","ts");R(g,200,240,250,14,"m",4);
+ T(g,24,279,"Compressor","ts");const cb=R(g,200,268,0,14,"a",4);
+ const big=T(g,580,281,"","ta","end"),sm=T(g,580,251,"","tm","end");
+ const ds=[0,1,2,3,4,5].map(()=>C(g,0,0,4,"a"));
+ return t=>{cp(t);
+  const u=ez(rp(t,.4,2.4));
+  tk.forEach((gg,i)=>{const k=i>>1;gg.setAttribute("transform",`translate(${lp(24+i*46,24+k*92+(i&1)*46,u)} ${lp(48,112,u)})`);gg.style.opacity=t<2.4?1:Math.max(0,1-(t-2.4)*3)});
+  const m=rp(t,2.3,2.8);mg.forEach(gg=>gg.style.opacity=m);
+  ds.forEach((c,k)=>{const v=rp(t,3.4+k*.12,4.6+k*.12);mv(c,[24+k*92+44,lp(144,178,ez(v))]);c.style.opacity=v>0&&v<1?1:0});
+  cb.setAttribute("width",125*ez(rp(t,3.8,5.6)));
+  txt(big,t>=5.8?"up to 50% less":"");txt(sm,t>=5.8?"2× the batch fits":"");
+ }}};
+
+/* ---------- animation runtime ---------- */
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const live=new Set();
+const io=new IntersectionObserver(es=>{for(const e of es){const a=e.target._a;if(a)a.vis=e.isIntersecting}});
+function mount(svg,id,t0){
+ const s=A[id];if(!s)return null;
+ svg.setAttribute("viewBox","0 0 600 300");svg.textContent="";
+ const g=el(svg,"g");let up;
+ try{up=s.mk(g)}catch(err){console.error(id,err);return null}
+ const a={svg,up,d:s.d,t:RM?s.still:(t0||0)%s.d,play:!RM,vis:false};
+ try{up(a.t)}catch(err){console.error(id,err)}
+ svg._a=a;live.add(a);io.observe(svg);return a;
+}
+function unmount(a){if(!a)return;live.delete(a);io.unobserve(a.svg)}
+let last=performance.now();
+function tick(now){const dt=Math.min(.1,(now-last)/1000);last=now;
+ for(const a of live)if(a.vis&&a.play){a.t=(a.t+dt)%a.d;try{a.up(a.t)}catch(err){a.play=false;console.error(err)}}
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+
+/* ---------- render ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tagCls=w=>w.k==="pub"?"tag pub":w.k==="project"?"tag prj":"tag";
+const list=$("#list"),det=$("#detail"),tabs=$("#tabs"),mainEl=$("main"),groups=$("#groups");
+const card=w=>`<a class="card" href="#${w.id}"><div class="fig"><svg class="mini" data-a="${w.id}" role="img" aria-label="${esc(w.title)}: animated diagram"></svg></div><div class="bd"><span class="${tagCls(w)}">${esc(w.st)}</span><h3>${esc(w.title)}</h3><p>${esc(w.line)}</p><div class="kp"><b>${esc(w.big)}</b><span>${esc(w.bigl)}</span></div></div></a>`;
+groups.innerHTML=GR.map(([k,h,d])=>{const ws=WK.filter(w=>w.k===k);return`<section class="grp" data-k="${k}"><div class="gh"><h3>${esc(h)}</h3><span>${ws.length}</span></div><p class="gd">${esc(d)}</p><div class="grid">${ws.map(card).join("")}</div></section>`}).join("");
+groups.querySelectorAll("svg[data-a]").forEach((s,i)=>mount(s,s.dataset.a,i*1.7));
+
+const fl=$("#filters");
+fl.innerHTML=[["all","All",WK.length],...GR.map(([k,h])=>[k,h,WK.filter(w=>w.k===k).length])].map(([k,l,n],i)=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${i===0}">${esc(l)} · ${n}</button>`).join("");
+fl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ fl.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+ const k=b.dataset.k;groups.querySelectorAll(".grp").forEach(s=>s.hidden=!(k==="all"||s.dataset.k===k))});
+
+$("#sk").innerHTML=SK.map(([h,sub,tools,use])=>`<div class="row"><h3>${esc(h)}${sub?`<small>${esc(sub)}</small>`:""}</h3><div>${tools.map(x=>`<span class="pill">${esc(x)}</span> `).join("")}</div><div class="use">${use.length?`<span>See it in</span>${use.map(id=>{const w=WK.find(x=>x.id===id);return`<a href="#${id}">${esc(w.title)} →</a>`}).join("")}`:""}</div></div>`).join("");
+
+let detA=null;
+function showWork(w){
+ const i=WK.indexOf(w),pv=WK[(i+WK.length-1)%WK.length],nx=WK[(i+1)%WK.length];
+ const lk=(w.links||[]).map(([l,u])=>u.startsWith("#")?`<a href="${esc(u)}">${esc(l)} →</a>`:`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join("");
+ det.innerHTML=`<a class="back" href="#research">← All research &amp; projects</a>
+ <h2 class="h">${esc(w.title)}</h2><p class="dsub">${esc(w.sub)}</p>
+ <div class="meta"><span class="${tagCls(w)}">${esc(w.st)}</span>${lk}</div>
+ ${w.paper?`<p class="ptitle">Paper: ${esc(w.paper)}</p>`:`<p class="ptitle"></p>`}
+ <div class="dg"><dl class="pir"><dt>Problem</dt><dd>${esc(w.problem)}</dd><dt>Idea</dt><dd>${esc(w.idea)}</dd><dt>Result</dt><dd>${esc(w.result)}</dd></dl>
+ <figure class="fg"><svg data-a="${w.id}" role="img" aria-label="Animated workflow of ${esc(w.title)}"></svg>
+ <figcaption class="ctl"><button class="btn" type="button" id="pp">${RM?"Play":"Pause"}</button><button class="btn" type="button" id="rpl">Replay</button><small>${esc(w.cap)}</small></figcaption></figure></div>
+ <div class="stats">${w.stats.map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("")}</div>
+ ${w.role?`<p class="role-l"><b>My role.</b> ${esc(w.role)}</p>`:""}
+ <div class="pills">${w.tags.map(x=>`<span class="pill">${esc(x)}</span>`).join("")}</div>
+ <nav class="pn" aria-label="More work"><a href="#${pv.id}">← ${esc(pv.title)}</a><a href="#${nx.id}">${esc(nx.title)} →</a></nav>`;
+ detA=mount(det.querySelector("svg"),w.id,RM?null:0);
+ const pp=$("#pp"),a=detA;
+ if(a){pp.addEventListener("click",()=>{a.play=!a.play;txt(pp,a.play?"Pause":"Play")});
+  $("#rpl").addEventListener("click",()=>{a.t=0;a.up(0);a.play=true;txt(pp,"Pause")})}
+}
+
+const VIEWS=["about","research","skills","contact"],desk=matchMedia("(min-width:960px)");
+let first=true;
+function route(){
+ const h=decodeURIComponent(location.hash.slice(1)),w=WK.find(x=>x.id===h);
+ const v=w?"research":VIEWS.includes(h)?h:"about";
+ document.querySelectorAll(".view").forEach(s=>s.hidden=s.dataset.v!==v);
+ tabs.querySelectorAll("a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ unmount(detA);detA=null;
+ list.hidden=!!w;det.hidden=!w;if(w)showWork(w);
+ if(!first){if(desk.matches)mainEl.scrollTo(0,0);else{const y=tabs.getBoundingClientRect().top+scrollY;if(scrollY>y)scrollTo(0,y)}}
+ first=false;
+}
+addEventListener("hashchange",route);
+route();
+
+/* ---------- contact form: sends through FormSubmit to the inbox ---------- */
+const cf=$("#cf"),st=$("#cf-st"),send=$("#cf-send");
+function fallback(msg){st.className="err";st.textContent="It couldn't be sent from here just now. Please email me at ";
+ const a=document.createElement("a");a.href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Hello from your website")+"&body="+encodeURIComponent(msg);a.textContent=EMAIL;st.append(a,".")}
+cf.addEventListener("submit",async e=>{e.preventDefault();
+ const name=$("#cf-name").value.trim(),email=$("#cf-email").value.trim(),msg=$("#cf-msg").value.trim();
+ if($("#cf-hp").value)return;
+ if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!msg){st.className="err";st.textContent="Please add your name, a valid email and a message.";return}
+ send.disabled=true;st.className="";st.textContent="Sending…";
+ try{
+  const r=await fetch("https://formsubmit.co/ajax/"+EMAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({name,email,message:msg,_subject:"Website message from "+name,_template:"table"})});
+  const d=await r.json().catch(()=>({}));
+  if(r.ok&&String(d.success)==="true"){cf.reset();st.className="ok";st.textContent="Thanks, your message is on its way. I'll reply by email."}
+  else fallback(msg);
+ }catch(err){fallback(msg)}
+ finally{send.disabled=false}
+});
+}
+</script>
+</body>
+</html>
