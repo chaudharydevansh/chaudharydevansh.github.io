@@ -31,10 +31,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#06222e);--soft:light-dark(#eef8fb,#0b2d3b);--ink:light-dark(#06222e,#e3f3f8);
---mut:light-dark(#476370,#93b2bf);--line:light-dark(#cde3ea,#1d4556);--acc:#ff2e7e;--acct:light-dark(#c4004f,#ff6fa3)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#ffffff;--soft:#eef8fb;--ink:#06222e;--mut:#476370;--line:#cde3ea;--acc:#ff2e7e;--acct:#c4004f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#06222e;--soft:#0b2d3b;--ink:#e3f3f8;--mut:#93b2bf;--line:#1d4556;--acct:#ff6fa3}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#06222e;--soft:#0b2d3b;--ink:#e3f3f8;--mut:#93b2bf;--line:#1d4556;--acct:#ff6fa3}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17.5px/1.7 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--acct)}
