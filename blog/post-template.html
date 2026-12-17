@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<!--
+  Blog post template
+  1. Copy this file to blog/<slug>.html, using lowercase words joined by hyphens
+     (for example blog/why-diffusion-llms-commit-early.html).
+  2. Replace every EDIT below and write the post inside <article>.
+  3. Put images in blog/img/ and show them with a <figure> and a short caption.
+  4. Delete the "noindex" line once the post is ready to go live.
+  5. Add the post to POSTS in index.html so it shows up in the Blog list.
+-->
+<meta name="robots" content="noindex">
+<title>EDIT: Post title · Devansh Chaudhary</title>
+<meta name="description" content="EDIT: One sentence that says what the post is about.">
+<meta name="author" content="Devansh Chaudhary">
+<meta name="theme-color" content="#06222e">
+<link rel="canonical" href="https://chaudharydevansh.github.io/blog/EDIT-slug.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://chaudharydevansh.github.io/blog/EDIT-slug.html">
+<meta property="og:title" content="EDIT: Post title">
+<meta property="og:description" content="EDIT: One sentence that says what the post is about.">
+<meta property="og:image" content="https://chaudharydevansh.github.io/img/devansh.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:creator" content="@Devansh_X_AI">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306222e'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='27' font-weight='700' text-anchor='middle' fill='%23ff2e7e'%3EDC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#06222e);--soft:light-dark(#eef8fb,#0b2d3b);--ink:light-dark(#06222e,#e3f3f8);
+--mut:light-dark(#476370,#93b2bf);--line:light-dark(#cde3ea,#1d4556);--acc:#ff2e7e;--acct:light-dark(#c4004f,#ff6fa3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17.5px/1.7 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--acct)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{border-bottom:1px solid var(--line)}
+.top div{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:760px;margin:0 auto;padding:14px 20px}
+.home{font:700 18px/1.2 'Space Grotesk',Inter,sans-serif;color:var(--ink);text-decoration:none}
+.tt{display:inline-grid;place-items:center;width:40px;height:40px;flex:none;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tt:hover{border-color:var(--ink)}
+.tt svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tt[aria-pressed=true] .im,.tt[aria-pressed=false] .is{display:none}
+main{max-width:760px;margin:0 auto;padding:34px 20px 64px}
+.back{font-weight:700;font-size:15px;text-decoration:none}
+h1{font:700 clamp(32px,5vw,44px)/1.12 'Space Grotesk',Inter,sans-serif;letter-spacing:-.015em;margin:18px 0 10px}
+.meta{color:var(--mut);font-size:15px;margin:0 0 26px}
+.lede{font-size:20px;line-height:1.55;margin:0 0 30px}
+h2{font:700 26px/1.25 'Space Grotesk',Inter,sans-serif;margin:42px 0 10px}
+h3{font:700 20px/1.3 'Space Grotesk',Inter,sans-serif;margin:30px 0 8px}
+p,ul,ol{margin:0 0 18px}
+li{margin:4px 0}
+blockquote{margin:26px 0;padding:2px 0 2px 18px;border-left:4px solid var(--acc);font-size:19px;color:var(--ink)}
+code{font:15px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--soft);padding:2px 5px;border-radius:4px}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow-x:auto;margin:0 0 20px}
+pre code{background:none;padding:0}
+figure{margin:30px 0}
+figure img{display:block;max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+figcaption{font-size:14.5px;color:var(--mut);margin-top:8px}
+.end{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 28px;font-weight:700}
+.end a{text-decoration:none}
+</style>
+</head>
+<body>
+<header class="top"><div>
+  <a class="home" href="../index.html#about">Devansh Chaudhary</a>
+  <button class="tt" type="button" aria-label="Dark theme" aria-pressed="false"><svg class="im" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.2A8.6 8.6 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7z"/></svg><svg class="is" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 1.8v2.4M12 19.8v2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M1.8 12h2.4M19.8 12h2.4M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></svg></button>
+</div></header>
+
+<main>
+  <a class="back" href="../index.html#blog">← All posts</a>
+  <article>
+    <h1>EDIT: Post title</h1>
+    <p class="meta"><time datetime="2027-01-15">EDIT: 15 Jan 2027</time> · EDIT: 6 min read</p>
+    <p class="lede">EDIT: One or two sentences that tell the reader what this post is about and why it's worth their time.</p>
+
+    <h2>EDIT: A section heading</h2>
+    <p>EDIT: Write in short paragraphs. Plain words work best, the way you'd explain the idea to a colleague.</p>
+    <ul>
+      <li>EDIT: Lists suit steps or findings.</li>
+      <li>EDIT: Keep each item short.</li>
+    </ul>
+
+    <blockquote>EDIT: The one line you want people to remember.</blockquote>
+
+    <h3>EDIT: A smaller heading</h3>
+    <p>EDIT: Inline code looks like <code>model.generate()</code>, and a longer snippet goes in a block:</p>
+    <pre><code>EDIT: code goes here</code></pre>
+
+    <!-- An image with a caption:
+    <figure>
+      <img src="img/EDIT.png" alt="EDIT: what the image shows" width="1200" height="675" loading="lazy">
+      <figcaption>EDIT: A short caption.</figcaption>
+    </figure>
+    -->
+  </article>
+  <nav class="end" aria-label="More"><a href="../index.html#blog">← All posts</a><a href="../index.html#contact">Get in touch</a></nav>
+</main>
+
+<script>
+(function(){
+ var q=matchMedia("(prefers-color-scheme: dark)"),r=document.documentElement,b=document.querySelector(".tt");
+ function dark(){return r.dataset.theme?r.dataset.theme==="dark":q.matches}
+ function sync(){var d=dark();b.setAttribute("aria-pressed",String(d));b.title=d?"Switch to light theme":"Switch to dark theme"}
+ b.addEventListener("click",function(){var t=dark()?"light":"dark";r.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}sync()});
+ q.addEventListener("change",sync);sync();
+})();
+</script>
+</body>
+</html>
