@@ -183,7 +183,7 @@ main{background:var(--pan);min-height:100vh;container-type:inline-size}
 /* about */
 .lede{font-size:clamp(20px,2vw,25px);line-height:1.42;font-weight:500;max-width:48ch;margin:4px 0 22px;letter-spacing:-.005em}
 .story{columns:2 300px;column-gap:44px;max-width:1120px}
-.story p{font-size:16.5px;margin:0 0 14px;orphans:3;widows:3}
+.story p{font-size:16.5px;margin:0 0 14px;orphans:3;widows:3;break-inside:avoid}
 .fr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));gap:16px;max-width:1120px}
 .fr>div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;transition:border-color .18s,transform .18s}
 .fr>div:hover{border-color:var(--acc);transform:translateY(-2px)}
@@ -196,7 +196,7 @@ main{background:var(--pan);min-height:100vh;container-type:inline-size}
 .look p{margin:0;max-width:62ch;color:#c4dbe4}
 .lk{display:flex;gap:10px;flex-wrap:wrap}
 .sec{font-size:24px;margin:40px 0 18px}
-.jr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;margin:0;max-width:1120px}
+.jr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0;margin:0;max-width:1120px}
 .edu{max-width:1120px;margin:26px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
 .edu b{color:var(--ink);margin-right:8px}
 .jr li{list-style:none;position:relative;padding:24px 20px 0 0;border-top:3px solid var(--ink)}
@@ -369,32 +369,29 @@ svg .ok{stroke:var(--ink)} svg .oa{stroke:var(--acc)} svg .om{stroke:var(--mut)}
     <h2 class="h">About me</h2>
     <p class="lede">I'm Devansh, an ML researcher and engineer. I spend most of my time with large language models, trying to understand how they really work and where they break.</p>
     <div class="story">
-      <p>The questions I enjoy most are the ones a leaderboard can't answer. Does a model actually look at the image before it answers? Can it learn something new without forgetting what it already knew? My research at IIIT Hyderabad sits right in that space, mostly on diffusion language models and vision-language models, and it has made me a little suspicious of any number that looks too clean. Some of that work is published, and more is under review.</p>
-      <p>I like taking a problem from scratch. I read a lot of papers to see what has been tried and where the real gap is, then put an idea together and try to break it before anyone else does. The results that shouldn't be possible are my favourite, like a test saying that patching in a deliberately broken component makes the model better. That's usually where the interesting problem is hiding.</p>
-      <p>A lot of my thinking happens in conversation. I regularly present papers to my lab, and the discussion afterwards, about what people are building and where things are heading, is often the best part of my week. I like raising questions, putting ideas on the table and having them pushed back on, so I'm always happy to talk through a paper, give a talk or work on something together.</p>
-      <p>Next, I want to work on AI that keeps learning after it's deployed: models that adapt to new domains and new evidence without forgetting, and one day to a single person, privately, on their own device. I'd like to do that with a team that ships real products, because that's where research gets tested properly.</p>
+      <p>I'm drawn to the questions a leaderboard can't answer. Does a model really look at the image, or just guess from the question? Can it learn something new without forgetting what it knew? That's where my research at IIIT Hyderabad sits, mostly on diffusion language models and vision-language models.</p>
+      <p>I like starting from scratch: read widely, find the real gap, then build an idea and try to break it before anyone else does. A lot of my thinking happens in conversation, so I'm always happy to talk through a paper or work on something together.</p>
     </div>
 
     <h3 class="sec">What I'm exploring</h3>
     <div class="fr">
-      <div><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="8" width="5" height="8" rx="1.5"/><rect x="9.5" y="8" width="5" height="8" rx="1.5" stroke-dasharray="2 2"/><rect x="17" y="8" width="5" height="8" rx="1.5"/><path d="M4.5 4v2M19.5 4v2M12 18v2"/></svg></i><b>Diffusion language models</b><p>Models that write by refining a whole draft at once, not word by word. I want to understand how they reason and how they take in new knowledge.</p></div>
-      <div><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M2 17l6-6 5 5 3-3 6 6"/><circle cx="16.5" cy="8.5" r="1.6"/></svg></i><b>Vision-language models</b><p>Whether an answer really rests on what the model sees, and how to tell when it has stopped looking.</p></div>
-      <div><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6.5 6.5M7 10h6M10 7v6"/></svg></i><b>Interpretability and evaluation</b><p>Tools for reading what goes on inside a model, and making sure those tools measure what they claim to.</p></div>
-      <div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 3.5v4.5h-4.5"/><circle cx="12" cy="12" r="2.2"/></svg></i><b>Continual learning and personal AI</b><p>Models that keep learning without forgetting. The idea I keep coming back to is AI that adapts to one person, privately, on their own device.</p></div>
-      <div><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></i><b>Efficient and edge AI</b><p>Getting capable models to run fast and cheaply, close to the people using them, even on very small hardware.</p></div>
-      <div><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.6"/><circle cx="19" cy="5.5" r="2.6"/><circle cx="19" cy="18.5" r="2.6"/><path d="M7.4 10.8l9.2-4.2M7.4 13.2l9.2 4.2M19 8.1v7.8"/></svg></i><b>Agents and AI systems</b><p>Putting models, tools and people together into systems that do real work, with a person in the loop where it matters.</p></div>
+      <div><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="8" width="5" height="8" rx="1.5"/><rect x="9.5" y="8" width="5" height="8" rx="1.5" stroke-dasharray="2 2"/><rect x="17" y="8" width="5" height="8" rx="1.5"/><path d="M4.5 4v2M19.5 4v2M12 18v2"/></svg></i><b>Diffusion language models</b><p>How models that refine a whole draft at once reason and learn.</p></div>
+      <div><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M2 17l6-6 5 5 3-3 6 6"/><circle cx="16.5" cy="8.5" r="1.6"/></svg></i><b>Vision-language models</b><p>Whether an answer really rests on what the model sees.</p></div>
+      <div><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6.5 6.5M7 10h6M10 7v6"/></svg></i><b>Interpretability and evaluation</b><p>Seeing inside models, with tools that measure what they claim.</p></div>
+      <div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 3.5v4.5h-4.5"/><circle cx="12" cy="12" r="2.2"/></svg></i><b>Continual learning and personal AI</b><p>Learning without forgetting, down to one person on their own device.</p></div>
+      <div><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></i><b>Efficient and edge AI</b><p>Capable models that run fast and cheap, even on tiny hardware.</p></div>
+      <div><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.6"/><circle cx="19" cy="5.5" r="2.6"/><circle cx="19" cy="18.5" r="2.6"/><path d="M7.4 10.8l9.2-4.2M7.4 13.2l9.2 4.2M19 8.1v7.8"/></svg></i><b>Agents and AI systems</b><p>Models, tools and people working together, with a person in the loop.</p></div>
     </div>
 
     <div class="look">
-      <div><h3>What I'm looking for</h3><p>Research engineer, AI engineer or ML engineer roles, with a team that builds with AI. I'm happy to work remotely or relocate, and I can start now.</p></div>
+      <div><h3>What I'm looking for</h3><p>Research engineer, AI engineer or ML engineer roles. Remote or relocation, and I can start now.</p></div>
       <div class="lk"><a class="btn pri" href="#contact">Get in touch</a><a class="btn" href="#research">See my work</a></div>
     </div>
 
     <h3 class="sec">Experience</h3>
     <ol class="jr">
       <li><div class="yr">2023–24</div><h4>Research Fellow, Edge AI and Radar Sensing</h4><p class="pl">CVEST, IIIT Hyderabad</p><p>Camera-free sensing and small models running on low-cost hardware.</p></li>
-      <li><div class="yr">2024–26</div><h4>Research Assistant, Generative AI</h4><p class="pl">CSTAR, IIIT Hyderabad</p><p>Research on diffusion and vision-language models, training and evaluating models up to 8B parameters.</p></li>
-      <li><div class="yr">Now</div><h4>Open to roles</h4><p class="pl">Remote or relocation</p><p>Research engineer, AI engineer or ML engineer.</p></li>
+      <li><div class="yr">2024–26</div><h4>Research Assistant, Generative AI</h4><p class="pl">CSTAR, IIIT Hyderabad</p><p>Diffusion and vision-language models, trained and evaluated at up to 8B parameters.</p></li>
     </ol>
     <p class="edu"><b>Education</b> MS by Research in Computer Science, IIIT Hyderabad (CGPA 8.4/10) · Bachelor's in Electronics Engineering, ZHCET, Aligarh Muslim University</p>
   </section>
